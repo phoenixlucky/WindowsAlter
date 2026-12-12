@@ -1,0 +1,14 @@
+{
+  "name": "windowsalter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WindowsAlter — 好用的开源软件清单",
+  "scripts": {
+    "sync": "node scripts/sync.mjs",
+    "serve": "python -m http.server 8000"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
