@@ -37,6 +37,12 @@
       "c2": "#38bdf8"
     },
     {
+      "id": "office",
+      "name": "效率办公",
+      "c1": "#f59e0b",
+      "c2": "#84cc16"
+    },
+    {
       "id": "mobile",
       "name": "移动端",
       "c1": "#4ade80",
@@ -62,11 +68,11 @@
       ],
       "icon": "🗂️",
       "homepage": "https://rustyfiles.com",
-      "stars": 6371,
+      "stars": 6543,
       "version": "v1.2.0",
       "versionSource": "release",
       "publishedAt": "2026-12-10T17:32:58Z",
-      "updatedAt": "2026-12-12T06:40:50Z",
+      "updatedAt": "2026-12-12T08:11:41Z",
       "language": "Rust",
       "archived": false
     },
@@ -87,7 +93,7 @@
       ],
       "icon": "📈",
       "homepage": "https://argustask.com",
-      "stars": 14938,
+      "stars": 15145,
       "version": "v0.8.0",
       "versionSource": "release",
       "publishedAt": "2026-12-07T14:16:39Z",
@@ -112,7 +118,7 @@
       ],
       "icon": "🎵",
       "homepage": "https://lyswhut.github.io/lx-music-doc/",
-      "stars": 20074,
+      "stars": 20081,
       "version": "v1.9.4",
       "versionSource": "release",
       "publishedAt": "2026-11-29T15:48:15Z",
@@ -139,11 +145,11 @@
       ],
       "icon": "🌐",
       "homepage": "https://browser.lexmount.com",
-      "stars": 25121,
+      "stars": 25122,
       "version": "v1.1.31",
       "versionSource": "release",
       "publishedAt": "2026-12-07T18:33:50Z",
-      "updatedAt": "2026-12-12T06:31:11Z",
+      "updatedAt": "2026-12-12T09:00:56Z",
       "language": "Rust",
       "archived": false
     },
@@ -164,7 +170,7 @@
       ],
       "icon": "🧊",
       "homepage": "https://liquidglass.onemorethink.dev",
-      "stars": 6230,
+      "stars": 6254,
       "version": "main",
       "versionSource": "branch",
       "publishedAt": null,
@@ -188,7 +194,7 @@
         "win"
       ],
       "icon": "📂",
-      "stars": 10306,
+      "stars": 10476,
       "version": "v0.12.3",
       "versionSource": "release",
       "publishedAt": "2026-12-10T08:11:50Z",
@@ -212,7 +218,7 @@
         "win"
       ],
       "icon": "🪟",
-      "stars": 4312,
+      "stars": 4339,
       "version": "v0.8.1",
       "versionSource": "release",
       "publishedAt": "2026-12-08T08:11:19Z",
@@ -237,11 +243,11 @@
       ],
       "icon": "📱",
       "homepage": "https://idroid.run/",
-      "stars": 8664,
+      "stars": 8880,
       "version": "v0.5",
       "versionSource": "release",
       "publishedAt": "2026-12-11T14:35:39Z",
-      "updatedAt": "2026-12-12T06:28:33Z",
+      "updatedAt": "2026-12-12T08:58:56Z",
       "language": "C++",
       "archived": false
     },
@@ -262,7 +268,7 @@
       ],
       "icon": "🧹",
       "homepage": "https://www.lightc.app/",
-      "stars": 4779,
+      "stars": 4797,
       "version": "v2.19.4",
       "versionSource": "release",
       "publishedAt": "2026-12-08T08:16:13Z",
@@ -286,7 +292,7 @@
         "all"
       ],
       "icon": "🎼",
-      "stars": 12963,
+      "stars": 12981,
       "version": "main",
       "versionSource": "branch",
       "publishedAt": null,
@@ -310,7 +316,7 @@
         "win"
       ],
       "icon": "⚡",
-      "stars": 2007,
+      "stars": 2012,
       "version": "v1.4.3",
       "versionSource": "release",
       "publishedAt": "2026-12-10T22:29:53Z",
@@ -360,7 +366,7 @@
       ],
       "icon": "🧺",
       "homepage": "https://roomy.krezio.xyz",
-      "stars": 1469,
+      "stars": 1479,
       "version": "v0.1.8",
       "versionSource": "release",
       "publishedAt": "2026-12-04T13:31:38Z",
@@ -386,7 +392,7 @@
       ],
       "icon": "🖐️",
       "homepage": "https://microsoft.github.io/FreeHand/",
-      "stars": 10592,
+      "stars": 10639,
       "version": "v0.1.5",
       "versionSource": "tag",
       "publishedAt": null,
@@ -416,7 +422,7 @@
       ],
       "icon": "🖥️",
       "homepage": "https://www.crossdesk.cn",
-      "stars": 13497,
+      "stars": 13519,
       "version": "v1.7.10-20261211",
       "versionSource": "release",
       "publishedAt": "2026-12-10T21:46:11Z",
@@ -442,7 +448,7 @@
       ],
       "icon": "🕶️",
       "homepage": "https://lite.ego.app",
-      "stars": 27509,
+      "stars": 27533,
       "version": "v2.3.0",
       "versionSource": "release",
       "publishedAt": "2026-12-08T05:02:07Z",
@@ -467,7 +473,7 @@
       ],
       "icon": "🧰",
       "homepage": "https://learn.microsoft.com/windows/powertoys/",
-      "stars": 142124,
+      "stars": 142130,
       "version": "v0.102.3290",
       "versionSource": "release",
       "publishedAt": "2026-12-01T04:59:17Z",
@@ -492,7 +498,7 @@
       ],
       "icon": "📦",
       "homepage": "https://devolutions.net/unigetui/",
-      "stars": 27699,
+      "stars": 27703,
       "version": "v2027.1.0",
       "versionSource": "release",
       "publishedAt": "2026-12-09T19:57:56Z",
@@ -516,7 +522,7 @@
         "win"
       ],
       "icon": "🧼",
-      "stars": 65316,
+      "stars": 65328,
       "version": "2026.12.09",
       "versionSource": "release",
       "publishedAt": "2026-12-09T20:09:09Z",
@@ -541,7 +547,7 @@
       ],
       "icon": "🗃️",
       "homepage": "https://deskbox.fun",
-      "stars": 10773,
+      "stars": 10779,
       "version": "v1.6.2",
       "versionSource": "release",
       "publishedAt": "2026-11-25T08:18:29Z",
@@ -567,11 +573,11 @@
       ],
       "icon": "⌨️",
       "homepage": "https://qingjian.app",
-      "stars": 8336,
-      "version": "v0.4.0",
+      "stars": 8339,
+      "version": "v0.4.1",
       "versionSource": "release",
-      "publishedAt": "2026-12-02T12:44:34Z",
-      "updatedAt": "2026-12-10T07:10:12Z",
+      "publishedAt": "2026-12-12T07:03:00Z",
+      "updatedAt": "2026-12-12T08:09:04Z",
       "language": "Rust",
       "archived": false
     },
@@ -592,7 +598,7 @@
       ],
       "icon": "⚙️",
       "homepage": "https://autohotkey.com",
-      "stars": 13627,
+      "stars": 13628,
       "version": "v2.0.34",
       "versionSource": "release",
       "publishedAt": "2026-12-11T05:22:31Z",
@@ -617,11 +623,11 @@
       ],
       "icon": "📝",
       "homepage": "https://notepad-plus-plus.org",
-      "stars": 30126,
+      "stars": 30127,
       "version": "v8.9.9.1",
       "versionSource": "release",
       "publishedAt": "2026-11-12T01:22:26Z",
-      "updatedAt": "2026-12-12T03:28:14Z",
+      "updatedAt": "2026-12-12T07:26:15Z",
       "language": "C++",
       "archived": false
     },
@@ -646,12 +652,378 @@
       ],
       "icon": "🖱️",
       "homepage": "https://rustdesk.com",
-      "stars": 134739,
+      "stars": 134766,
       "version": "1.5.5",
       "versionSource": "release",
       "publishedAt": "2026-12-08T11:40:02Z",
-      "updatedAt": "2026-12-12T06:44:27Z",
+      "updatedAt": "2026-12-12T08:50:10Z",
       "language": "Rust",
+      "archived": false
+    },
+    {
+      "id": "flyoobe",
+      "name": "Flyoobe",
+      "repo": "builtbybel/Flyoobe",
+      "desc": "Windows 安装与初始设置控制面板：绕过硬件限制、精简预装应用、调整隐私选项，装完系统少折腾。",
+      "category": "system",
+      "tags": [
+        "Windows 安装",
+        "精简",
+        "隐私"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "win"
+      ],
+      "icon": "🛫",
+      "stars": 7378,
+      "version": "3.03.100",
+      "versionSource": "release",
+      "publishedAt": "2026-09-28T11:14:16Z",
+      "updatedAt": "2026-10-08T19:44:13Z",
+      "language": "C#",
+      "archived": false
+    },
+    {
+      "id": "frpc-desktop",
+      "name": "frpc-desktop",
+      "repo": "luckjiawei/frpc-desktop",
+      "desc": "FRP 内网穿透的图形客户端：可视化配置、一键启动，把本地服务安全地暴露到公网。",
+      "category": "net",
+      "tags": [
+        "内网穿透",
+        "FRP",
+        "网络"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "win",
+        "mac",
+        "linux"
+      ],
+      "icon": "🔗",
+      "homepage": "https://jwinks.com/p/frp/",
+      "stars": 7016,
+      "version": "v2.1.1",
+      "versionSource": "release",
+      "publishedAt": "2026-12-08T09:00:13Z",
+      "updatedAt": "2026-12-08T08:45:03Z",
+      "language": "Rust",
+      "archived": false
+    },
+    {
+      "id": "llplayer",
+      "name": "LLPlayer",
+      "repo": "umlx5h/LLPlayer",
+      "desc": "为语言学习打造的播放器：双语字幕、AI 生成字幕、实时翻译，配合 yt-dlp 看剧学外语。",
+      "category": "media",
+      "tags": [
+        "播放器",
+        "字幕",
+        "语言学习"
+      ],
+      "license": "GPL-3.0",
+      "platforms": [
+        "win"
+      ],
+      "icon": "🎞️",
+      "homepage": "https://llplayer.com",
+      "stars": 4884,
+      "version": "v0.3.0",
+      "versionSource": "release",
+      "publishedAt": "2026-04-19T06:15:20Z",
+      "updatedAt": "2026-11-05T07:58:44Z",
+      "language": "C#",
+      "archived": false
+    },
+    {
+      "id": "screenbox",
+      "name": "Screenbox",
+      "repo": "huynhsontung/Screenbox",
+      "desc": "基于 LibVLC 的 UWP 视频播放器，界面现代、格式支持广，Windows 上的轻量播放方案。",
+      "category": "media",
+      "tags": [
+        "播放器",
+        "UWP",
+        "LibVLC"
+      ],
+      "license": "GPL-3.0",
+      "platforms": [
+        "win"
+      ],
+      "icon": "📺",
+      "stars": 4819,
+      "version": "v0.25.1",
+      "versionSource": "release",
+      "publishedAt": "2026-12-04T05:52:30Z",
+      "updatedAt": "2026-12-12T07:56:16Z",
+      "language": "C#",
+      "archived": false
+    },
+    {
+      "id": "cicada",
+      "name": "知了 Cicada",
+      "repo": "wquguru/cicada",
+      "desc": "会议与直播的实时字幕、同声传译和 AI 纪要，支持 Windows / macOS / Linux / Android。",
+      "category": "media",
+      "tags": [
+        "实时字幕",
+        "同传",
+        "会议"
+      ],
+      "license": "Apache-2.0",
+      "platforms": [
+        "win",
+        "mac",
+        "linux",
+        "android"
+      ],
+      "icon": "🗣️",
+      "homepage": "https://cicada.indaloop.app",
+      "stars": 4512,
+      "version": "v1.11.0",
+      "versionSource": "release",
+      "publishedAt": "2026-11-29T11:40:08Z",
+      "updatedAt": "2026-12-05T05:16:42Z",
+      "language": "Swift",
+      "archived": false
+    },
+    {
+      "id": "apk-installer",
+      "name": "APK Installer",
+      "repo": "Paving-Base/APK-Installer",
+      "desc": "在 Windows 上直接安装 Android APK，支持 WinUI 3 与 WSA，双击就能装安卓应用。",
+      "category": "system",
+      "tags": [
+        "Android",
+        "APK",
+        "WSA"
+      ],
+      "license": "GPL-3.0",
+      "platforms": [
+        "win"
+      ],
+      "icon": "📲",
+      "homepage": "https://paving-base.github.io/APK-Installer/",
+      "stars": 2150,
+      "version": "v0.1.28",
+      "versionSource": "release",
+      "publishedAt": "2025-08-11T08:12:28Z",
+      "updatedAt": "2026-11-29T14:57:07Z",
+      "language": "C#",
+      "archived": false
+    },
+    {
+      "id": "getstoreapp",
+      "name": "GetStoreApp",
+      "repo": "Gaoyifei1011/GetStoreApp",
+      "desc": "离线下载 Microsoft Store 应用与安装包，支持 Win10 / 11，商店抽风时的备用方案。",
+      "category": "system",
+      "tags": [
+        "Microsoft Store",
+        "离线下载",
+        "Win11"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "win"
+      ],
+      "icon": "🏪",
+      "stars": 1492,
+      "version": "v6.29.1212.0",
+      "versionSource": "release",
+      "publishedAt": "2026-12-11T17:29:48Z",
+      "updatedAt": "2026-12-11T17:29:48Z",
+      "language": "C#",
+      "archived": false
+    },
+    {
+      "id": "jamtools",
+      "name": "JamTools",
+      "repo": "fandesfyf/JamTools",
+      "desc": "跨平台小工具集：截图录屏、OCR、翻译、格式转换、键鼠录制、局域网传文件，一个软件全包。",
+      "category": "system",
+      "tags": [
+        "工具箱",
+        "OCR",
+        "录屏"
+      ],
+      "license": "Apache-2.0",
+      "platforms": [
+        "win",
+        "mac",
+        "linux"
+      ],
+      "icon": "🧪",
+      "stars": 734,
+      "version": "0.14.5",
+      "versionSource": "release",
+      "publishedAt": "2025-09-26T07:53:22Z",
+      "updatedAt": "2026-09-28T07:52:09Z",
+      "language": "Python",
+      "archived": false
+    },
+    {
+      "id": "opencut",
+      "name": "OpenCut",
+      "repo": "OpenCut-app/OpenCut",
+      "desc": "开源的剪映替代：浏览器里完成多轨剪辑、字幕与导出，也可以自托管。",
+      "category": "media",
+      "tags": [
+        "视频剪辑",
+        "Web",
+        "开源"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "web"
+      ],
+      "icon": "🎬",
+      "homepage": "https://opencut.app",
+      "stars": 100326,
+      "version": "v0.3.0",
+      "versionSource": "release",
+      "publishedAt": "2026-04-15T02:04:44Z",
+      "updatedAt": "2026-09-24T09:24:44Z",
+      "language": "TypeScript",
+      "archived": false
+    },
+    {
+      "id": "stirling-pdf",
+      "name": "Stirling-PDF",
+      "repo": "Stirling-Tools/Stirling-PDF",
+      "desc": "自托管的 PDF 工具箱：合并、拆分、转换、OCR、签名与水印，浏览器里就能完成。",
+      "category": "office",
+      "tags": [
+        "PDF",
+        "自托管",
+        "工具箱"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "web"
+      ],
+      "icon": "📄",
+      "homepage": "https://stirling.com",
+      "stars": 98659,
+      "version": "v3.5.0",
+      "versionSource": "release",
+      "publishedAt": "2026-11-22T00:57:23Z",
+      "updatedAt": "2026-12-12T00:29:29Z",
+      "language": "TypeScript",
+      "archived": false
+    },
+    {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "repo": "jellyfin/jellyfin",
+      "desc": "自建媒体服务器：把电影、剧集和音乐整理成私人流媒体库，多端随时播放。",
+      "category": "media",
+      "tags": [
+        "媒体服务器",
+        "自托管",
+        "流媒体"
+      ],
+      "license": "GPL-2.0",
+      "platforms": [
+        "win",
+        "mac",
+        "linux",
+        "web"
+      ],
+      "icon": "🍿",
+      "homepage": "https://jellyfin.org",
+      "stars": 60410,
+      "version": "v12.4",
+      "versionSource": "release",
+      "publishedAt": "2026-10-26T21:30:17Z",
+      "updatedAt": "2026-12-11T16:31:35Z",
+      "language": "C#",
+      "archived": false
+    },
+    {
+      "id": "anki",
+      "name": "Anki",
+      "repo": "ankitects/anki",
+      "desc": "老牌间隔重复记忆卡软件：自定义卡片、海量牌组、跨端同步，备考与长期记忆利器。",
+      "category": "office",
+      "tags": [
+        "记忆卡",
+        "学习",
+        "跨平台"
+      ],
+      "license": "AGPL-3.0",
+      "platforms": [
+        "win",
+        "mac",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "icon": "🃏",
+      "homepage": "https://apps.ankiweb.net",
+      "stars": 33450,
+      "version": "26.11",
+      "versionSource": "release",
+      "publishedAt": "2026-12-09T16:57:23Z",
+      "updatedAt": "2026-12-11T17:56:34Z",
+      "language": "Rust",
+      "archived": false
+    },
+    {
+      "id": "super-productivity",
+      "name": "Super Productivity",
+      "repo": "super-productivity/super-productivity",
+      "desc": "待办、时间追踪和每日计划三合一，离线优先、数据本地保存，适合需要专注的人。",
+      "category": "office",
+      "tags": [
+        "待办",
+        "时间管理",
+        "离线"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "win",
+        "mac",
+        "linux",
+        "web",
+        "android",
+        "ios"
+      ],
+      "icon": "✅",
+      "homepage": "https://super-productivity.com",
+      "stars": 24553,
+      "version": "v20.3.2",
+      "versionSource": "release",
+      "publishedAt": "2026-12-06T13:04:37Z",
+      "updatedAt": "2026-12-12T08:30:39Z",
+      "language": "TypeScript",
+      "archived": false
+    },
+    {
+      "id": "ab-download-manager",
+      "name": "AB Download Manager",
+      "repo": "amir1376/ab-download-manager",
+      "desc": "多线程下载管理器：浏览器接管、队列、限速与断点续传，支持 Windows / Linux。",
+      "category": "net",
+      "tags": [
+        "下载",
+        "多线程",
+        "浏览器接管"
+      ],
+      "license": "Apache-2.0",
+      "platforms": [
+        "win",
+        "linux"
+      ],
+      "icon": "⬇️",
+      "homepage": "https://abdownloadmanager.com",
+      "stars": 19832,
+      "version": "v1.12.0",
+      "versionSource": "release",
+      "publishedAt": "2026-12-11T10:10:45Z",
+      "updatedAt": "2026-12-11T10:23:41Z",
+      "language": "Kotlin",
       "archived": false
     }
   ]
