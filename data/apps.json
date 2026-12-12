@@ -62,11 +62,11 @@
       ],
       "icon": "🗂️",
       "homepage": "https://rustyfiles.com",
-      "stars": 6368,
+      "stars": 6371,
       "version": "v1.2.0",
       "versionSource": "release",
       "publishedAt": "2026-12-10T17:32:58Z",
-      "updatedAt": "2026-12-12T06:31:01Z",
+      "updatedAt": "2026-12-12T06:40:50Z",
       "language": "Rust",
       "archived": false
     },
@@ -87,7 +87,7 @@
       ],
       "icon": "📈",
       "homepage": "https://argustask.com",
-      "stars": 14914,
+      "stars": 14938,
       "version": "v0.8.0",
       "versionSource": "release",
       "publishedAt": "2026-12-07T14:16:39Z",
@@ -112,7 +112,7 @@
       ],
       "icon": "🎵",
       "homepage": "https://lyswhut.github.io/lx-music-doc/",
-      "stars": 20073,
+      "stars": 20074,
       "version": "v1.9.4",
       "versionSource": "release",
       "publishedAt": "2026-11-29T15:48:15Z",
@@ -164,7 +164,7 @@
       ],
       "icon": "🧊",
       "homepage": "https://liquidglass.onemorethink.dev",
-      "stars": 6229,
+      "stars": 6230,
       "version": "main",
       "versionSource": "branch",
       "publishedAt": null,
@@ -188,7 +188,7 @@
         "win"
       ],
       "icon": "📂",
-      "stars": 10289,
+      "stars": 10306,
       "version": "v0.12.3",
       "versionSource": "release",
       "publishedAt": "2026-12-10T08:11:50Z",
@@ -212,7 +212,7 @@
         "win"
       ],
       "icon": "🪟",
-      "stars": 4311,
+      "stars": 4312,
       "version": "v0.8.1",
       "versionSource": "release",
       "publishedAt": "2026-12-08T08:11:19Z",
@@ -237,7 +237,7 @@
       ],
       "icon": "📱",
       "homepage": "https://idroid.run/",
-      "stars": 8641,
+      "stars": 8664,
       "version": "v0.5",
       "versionSource": "release",
       "publishedAt": "2026-12-11T14:35:39Z",
@@ -262,7 +262,7 @@
       ],
       "icon": "🧹",
       "homepage": "https://www.lightc.app/",
-      "stars": 4776,
+      "stars": 4779,
       "version": "v2.19.4",
       "versionSource": "release",
       "publishedAt": "2026-12-08T08:16:13Z",
@@ -360,7 +360,7 @@
       ],
       "icon": "🧺",
       "homepage": "https://roomy.krezio.xyz",
-      "stars": 1467,
+      "stars": 1469,
       "version": "v0.1.8",
       "versionSource": "release",
       "publishedAt": "2026-12-04T13:31:38Z",
@@ -386,7 +386,7 @@
       ],
       "icon": "🖐️",
       "homepage": "https://microsoft.github.io/FreeHand/",
-      "stars": 10588,
+      "stars": 10592,
       "version": "v0.1.5",
       "versionSource": "tag",
       "publishedAt": null,
@@ -416,7 +416,7 @@
       ],
       "icon": "🖥️",
       "homepage": "https://www.crossdesk.cn",
-      "stars": 13496,
+      "stars": 13497,
       "version": "v1.7.10-20261211",
       "versionSource": "release",
       "publishedAt": "2026-12-10T21:46:11Z",
@@ -442,12 +442,216 @@
       ],
       "icon": "🕶️",
       "homepage": "https://lite.ego.app",
-      "stars": 27508,
+      "stars": 27509,
       "version": "v2.3.0",
       "versionSource": "release",
       "publishedAt": "2026-12-08T05:02:07Z",
       "updatedAt": "2026-12-12T04:28:30Z",
       "language": "JavaScript",
+      "archived": false
+    },
+    {
+      "id": "powertoys",
+      "name": "PowerToys",
+      "repo": "microsoft/PowerToys",
+      "desc": "微软官方出品的 Windows 增强工具集：窗口布局、始终置顶、颜色拾取、批量重命名、命令面板等 20+ 个小工具，装机必备。",
+      "category": "system",
+      "tags": [
+        "微软官方",
+        "窗口管理",
+        "效率"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "win"
+      ],
+      "icon": "🧰",
+      "homepage": "https://learn.microsoft.com/windows/powertoys/",
+      "stars": 142124,
+      "version": "v0.102.3290",
+      "versionSource": "release",
+      "publishedAt": "2026-12-01T04:59:17Z",
+      "updatedAt": "2026-12-12T02:31:27Z",
+      "language": "C",
+      "archived": false
+    },
+    {
+      "id": "unigetui",
+      "name": "UniGetUI",
+      "repo": "Devolutions/UniGetUI",
+      "desc": "统一的图形化包管理器：在一个界面里安装、更新 winget、Scoop、Chocolatey、npm、pip 等来源的软件。",
+      "category": "system",
+      "tags": [
+        "包管理",
+        "winget",
+        "更新"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "win"
+      ],
+      "icon": "📦",
+      "homepage": "https://devolutions.net/unigetui/",
+      "stars": 27699,
+      "version": "v2027.1.0",
+      "versionSource": "release",
+      "publishedAt": "2026-12-09T19:57:56Z",
+      "updatedAt": "2026-12-12T06:42:41Z",
+      "language": "C#",
+      "archived": false
+    },
+    {
+      "id": "win11debloat",
+      "name": "Win11Debloat",
+      "repo": "Raphire/Win11Debloat",
+      "desc": "轻量 PowerShell 脚本，一键移除 Win10 / 11 预装应用、关闭遥测和推荐内容，把系统减回干净状态。",
+      "category": "system",
+      "tags": [
+        "Win11",
+        "去臃肿",
+        "隐私"
+      ],
+      "license": "MIT",
+      "platforms": [
+        "win"
+      ],
+      "icon": "🧼",
+      "stars": 65316,
+      "version": "2026.12.09",
+      "versionSource": "release",
+      "publishedAt": "2026-12-09T20:09:09Z",
+      "updatedAt": "2026-12-09T20:27:54Z",
+      "language": "PowerShell",
+      "archived": false
+    },
+    {
+      "id": "deskbox",
+      "name": "DeskBox",
+      "repo": "Tianyu199509/DeskBox",
+      "desc": "原生 WinUI 3 的 Windows 桌面整理工具：分区收纳图标、桌面小组件，让桌面保持清爽。",
+      "category": "system",
+      "tags": [
+        "桌面整理",
+        "WinUI 3",
+        "小组件"
+      ],
+      "license": "GPL-3.0",
+      "platforms": [
+        "win"
+      ],
+      "icon": "🗃️",
+      "homepage": "https://deskbox.fun",
+      "stars": 10773,
+      "version": "v1.6.2",
+      "versionSource": "release",
+      "publishedAt": "2026-11-25T08:18:29Z",
+      "updatedAt": "2026-12-10T12:24:52Z",
+      "language": "C#",
+      "archived": false
+    },
+    {
+      "id": "qingjian",
+      "name": "Qingjian 青简",
+      "repo": "qingjian-team/qingjian",
+      "desc": "开源跨平台智能输入法：拼音、双拼、五笔，整句纠错与学习都在本地完成，注重隐私。",
+      "category": "system",
+      "tags": [
+        "输入法",
+        "本地模型",
+        "隐私"
+      ],
+      "license": "GPL-3.0",
+      "platforms": [
+        "win",
+        "mac"
+      ],
+      "icon": "⌨️",
+      "homepage": "https://qingjian.app",
+      "stars": 8336,
+      "version": "v0.4.0",
+      "versionSource": "release",
+      "publishedAt": "2026-12-02T12:44:34Z",
+      "updatedAt": "2026-12-10T07:10:12Z",
+      "language": "Rust",
+      "archived": false
+    },
+    {
+      "id": "autohotkey",
+      "name": "AutoHotkey",
+      "repo": "AutoHotkey/AutoHotkey",
+      "desc": "Windows 自动化脚本语言：改键、宏、窗口控制、GUI，一个脚本把重复操作全包了。",
+      "category": "dev",
+      "tags": [
+        "自动化",
+        "宏",
+        "脚本"
+      ],
+      "license": "GPL-2.0",
+      "platforms": [
+        "win"
+      ],
+      "icon": "⚙️",
+      "homepage": "https://autohotkey.com",
+      "stars": 13627,
+      "version": "v2.0.34",
+      "versionSource": "release",
+      "publishedAt": "2026-12-11T05:22:31Z",
+      "updatedAt": "2026-12-12T04:33:54Z",
+      "language": "C++",
+      "archived": false
+    },
+    {
+      "id": "notepadpp",
+      "name": "Notepad++",
+      "repo": "notepad-plus-plus/notepad-plus-plus",
+      "desc": "经典 Windows 文本编辑器：语法高亮、多标签、宏、插件与超大文件支持，轻快稳定。",
+      "category": "dev",
+      "tags": [
+        "文本编辑",
+        "代码",
+        "轻量"
+      ],
+      "license": "GPL-3.0",
+      "platforms": [
+        "win"
+      ],
+      "icon": "📝",
+      "homepage": "https://notepad-plus-plus.org",
+      "stars": 30126,
+      "version": "v8.9.9.1",
+      "versionSource": "release",
+      "publishedAt": "2026-11-12T01:22:26Z",
+      "updatedAt": "2026-12-12T03:28:14Z",
+      "language": "C++",
+      "archived": false
+    },
+    {
+      "id": "rustdesk",
+      "name": "RustDesk",
+      "repo": "rustdesk/rustdesk",
+      "desc": "开源自托管远程桌面，跨平台、低延迟，支持自建中继与 P2P，TeamViewer 的替代方案。",
+      "category": "net",
+      "tags": [
+        "远程桌面",
+        "自托管",
+        "跨平台"
+      ],
+      "license": "AGPL-3.0",
+      "platforms": [
+        "win",
+        "mac",
+        "linux",
+        "android",
+        "ios"
+      ],
+      "icon": "🖱️",
+      "homepage": "https://rustdesk.com",
+      "stars": 134739,
+      "version": "1.5.5",
+      "versionSource": "release",
+      "publishedAt": "2026-12-08T11:40:02Z",
+      "updatedAt": "2026-12-12T06:44:27Z",
+      "language": "Rust",
       "archived": false
     }
   ]
