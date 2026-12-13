@@ -7,7 +7,7 @@
      - 如需固定，把 repo 改成你的仓库地址即可
      ============================================================ */
   const SITE = {
-    repo: "https://github.com/your-username/windowsalter",
+    repo: "",
   };
 
   const STORAGE = {
@@ -27,12 +27,6 @@
 
   const STAR_ICON =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.27 5.82.85-4.21 4.1.99 5.79L12 16.88l-5.2 2.73.99-5.79-4.21-4.1 5.82-.85L12 3.6z"/></svg>';
-
-  const ARROW_ICON =
-    '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-  /* 标签配色：按文本哈希取色，保证同一标签颜色稳定 */
-  const TAG_HUES = [212, 262, 330, 350, 38, 158, 190, 172, 22, 88];
 
   const categoryById = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
 
@@ -58,6 +52,8 @@
     searchInput: $("#searchInput"),
     searchClear: $("#searchClear"),
     chips: $("#chips"),
+    favorites: $("#favorites"),
+    libraryTitle: $("#libraryTitle"),
     grid: $("#grid"),
     empty: $("#empty"),
     emptyTitle: $("#emptyTitle"),
@@ -68,7 +64,6 @@
     randomBtn: $("#randomBtn"),
     toTop: $("#toTop"),
     modal: $("#modal"),
-    modalPanel: $("#modalPanel"),
     modalClose: $(".modal-close"),
     modalIcon: $("#modalIcon"),
     modalTitle: $("#modalTitle"),
@@ -126,44 +121,33 @@
     return `${year}.${month}.${day}`;
   }
 
-  function licenseClass(license) {
-    const text = String(license || "").toUpperCase();
-    if (text.includes("AGPL")) return "agpl";
-    if (text.includes("LGPL")) return "lgpl";
-    if (text.includes("GPL")) return "gpl";
-    if (text.includes("MIT")) return "mit";
-    if (text.includes("APACHE")) return "apache";
-    if (text.includes("MPL")) return "mpl";
-    if (text.includes("SOURCE AVAILABLE")) return "source";
-    return "none";
-  }
-
   function platformLabel(platform) {
     return PLATFORM_LABELS[platform] || platform;
   }
 
-  function tagHue(tag) {
-    let hash = 0;
-    const text = String(tag);
-    for (let index = 0; index < text.length; index += 1) {
-      hash = (hash * 31 + text.charCodeAt(index)) >>> 0;
-    }
-    return TAG_HUES[hash % TAG_HUES.length];
-  }
-
   function tagHTML(tag) {
-    return `<span class="tag" style="--tag-h:${tagHue(tag)}">${escapeHTML(tag)}</span>`;
+    return `<span class="tag">${escapeHTML(tag)}</span>`;
   }
 
   function platformsFull(app) {
     return (app.platforms || []).map(platformLabel).join(" · ") || "—";
   }
 
-  function platformsShort(app) {
+  function platformHTML(app) {
     const list = app.platforms || [];
-    const shown = list.slice(0, 3).map(platformLabel);
-    if (list.length > 3) shown.push(`+${list.length - 3}`);
-    return shown.join(" · ");
+    const icons = list.slice(0, 2).map((id) => Icons.platform(id) || escapeHTML(platformLabel(id)));
+    if (list.length > 2) icons.push(`+${list.length - 2}`);
+    return icons.join(" ");
+  }
+
+  function appIcon(app) {
+    if (Object.hasOwn(Icons.files, app.id)) {
+      return `<img src="assets/img/apps/${Icons.files[app.id]}" alt="" width="48" height="48">`;
+    }
+    if (Object.hasOwn(Icons.art, app.id)) {
+      return `<svg viewBox="0 0 48 48">${Icons.art[app.id]}</svg>`;
+    }
+    return escapeHTML(app.icon || "📦");
   }
 
   function versionMeta(app) {
@@ -261,51 +245,24 @@
       counts.set(app.category, (counts.get(app.category) || 0) + 1);
     });
 
-    const parts = [
-      `<button class="chip" type="button" data-cat="all" aria-pressed="true">全部<span class="chip-count">${APPS.length}</span></button>`,
-    ];
-
-    CATEGORIES.forEach((category) => {
-      const count = counts.get(category.id) || 0;
-      if (!count) return;
-      parts.push(
-        `<button class="chip" type="button" data-cat="${escapeHTML(category.id)}" aria-pressed="false">` +
-          `<span class="chip-dot" style="background:${escapeHTML(category.c1)}"></span>` +
-          `${escapeHTML(category.name)}<span class="chip-count">${count}</span>` +
-          `</button>`
-      );
-    });
-
-    parts.push(
-      '<button class="chip chip-fav" type="button" data-fav-only="true" aria-pressed="false" title="只看收藏">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.27 5.82.85-4.21 4.1.99 5.79L12 16.88l-5.2 2.73.99-5.79-4.21-4.1 5.82-.85L12 3.6z"/></svg>' +
-        `收藏<span class="chip-count" id="favCount">${favorites.size}</span>` +
-        "</button>"
-    );
-
-    els.chips.innerHTML = parts.join("");
+    const categories = [{ id: "all", name: "全部" }, ...CATEGORIES.filter((c) => counts.has(c.id))];
+    els.chips.innerHTML = categories.map(({ id, name }) => {
+      const count = id === "all" ? APPS.length : counts.get(id);
+      return `<button class="chip" type="button" data-cat="${escapeHTML(id)}" title="${escapeHTML(name)} · ${count} 款">
+        ${Icons.categories[id] || Icons.symbol("grid")}${escapeHTML(name)}
+      </button>`;
+    }).join("");
   }
 
   function updateChips() {
     $$(".chip", els.chips).forEach((chip) => {
-      if (chip.dataset.favOnly) {
-        chip.setAttribute("aria-pressed", String(state.favOnly));
-      } else {
-        chip.setAttribute(
-          "aria-pressed",
-          String(!state.favOnly && chip.dataset.cat === state.category)
-        );
-      }
+      chip.setAttribute("aria-pressed", String(chip.dataset.cat === state.category));
     });
-
-    const favCount = $("#favCount");
-    if (favCount) favCount.textContent = String(favorites.size);
+    els.favorites.setAttribute("aria-pressed", String(state.favOnly));
+    $("#favCount").textContent = String(favorites.size);
   }
 
-  function cardHTML(app, index, animate) {
-    const category = categoryById[app.category] || {};
-    const c1 = category.c1 || "#60a5fa";
-    const c2 = category.c2 || "#8b5cf6";
+  function cardHTML(app) {
     const version = versionMeta(app);
     const isFav = favorites.has(app.id);
     const tags = (app.tags || [])
@@ -314,10 +271,9 @@
       .join("");
 
     return `
-      <article class="card${animate ? " anim" : ""}" data-id="${escapeHTML(app.id)}"
-        style="--c1:${escapeHTML(c1)};--c2:${escapeHTML(c2)};--i:${Math.min(index, 12)}">
+      <article class="card" data-id="${escapeHTML(app.id)}">
         <div class="card-top">
-          <div class="app-icon" aria-hidden="true">${escapeHTML(app.icon || "📦")}</div>
+          <div class="app-icon" aria-hidden="true">${appIcon(app)}</div>
           <div class="app-titles">
             <h3 class="app-name">
               <button class="app-open" type="button" data-open="${escapeHTML(app.id)}" title="查看 ${escapeHTML(app.name)} 详情">${escapeHTML(app.name)}</button>
@@ -326,56 +282,48 @@
           </div>
           <button class="fav" type="button" data-fav="${escapeHTML(app.id)}"
             aria-pressed="${isFav}" aria-label="${isFav ? "取消收藏 " : "收藏 "}${escapeHTML(app.name)}" title="${isFav ? "取消收藏" : "收藏"}">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.27 5.82.85-4.21 4.1.99 5.79L12 16.88l-5.2 2.73.99-5.79-4.21-4.1 5.82-.85L12 3.6z"/></svg>
+            ${Icons.symbol("bookmark")}
           </button>
         </div>
 
-        <div class="card-release">
-          <span class="version${version.isBranch ? " branch" : ""}" title="${escapeHTML(version.title)}">${escapeHTML(version.label)}</span>
-          <span class="updated" title="仓库最近一次更新">更新于 ${formatDate(app.updatedAt)}</span>
-          <span class="stars" title="GitHub 星标：${exactStars(app.stars)}" aria-label="GitHub 星标 ${exactStars(app.stars)}">${STAR_ICON}${formatStars(app.stars)}</span>
-        </div>
-
         <p class="app-desc">${escapeHTML(app.desc)}</p>
-
-        <div class="card-meta">
-          <div class="tags">${tags || tagHTML("开源")}</div>
+        <div class="tags">
+          ${tags}
+          <span class="license" title="许可证">${escapeHTML(app.license || "未标注")}</span>
         </div>
 
         <div class="card-foot">
-          <span class="platforms" title="${escapeHTML(platformsFull(app))}">${escapeHTML(platformsShort(app))}</span>
-          <span class="license ${licenseClass(app.license)}" title="许可证：${escapeHTML(app.license || "未标注")}">${escapeHTML(app.license || "未标注")}</span>
-          <span class="visit">详情${ARROW_ICON}</span>
+          <span class="stars" title="GitHub 星标：${exactStars(app.stars)}" aria-label="GitHub 星标 ${exactStars(app.stars)}">${STAR_ICON}${formatStars(app.stars)}</span>
+          <span class="version" title="${escapeHTML(version.label)} · ${escapeHTML(version.title)}">${Icons.symbol("tag")}<span>${escapeHTML(version.label)}</span></span>
+          <span class="updated" title="仓库最近一次更新">${Icons.symbol("clock")}${formatDate(app.updatedAt)}</span>
+          <span class="platforms" title="${escapeHTML(platformsFull(app))}" aria-label="${escapeHTML(platformsFull(app))}">${platformHTML(app)}</span>
         </div>
       </article>
     `;
   }
 
-  function render(animate = true) {
+  function render() {
     const list = getFilteredApps();
-    const filtered = Boolean(state.query) || state.favOnly || state.category !== "all";
-
-    els.grid.innerHTML = list.map((app, index) => cardHTML(app, index, animate)).join("");
+    const category = categoryById[state.category]?.name;
+    els.libraryTitle.textContent = state.favOnly ? "我的收藏" : state.query ? "搜索结果" : category || "全部软件";
+    els.grid.innerHTML = list.map(cardHTML).join("");
     els.grid.hidden = list.length === 0;
     els.empty.hidden = list.length > 0;
 
     if (!list.length) {
-      if (state.favOnly) {
+      if (state.favOnly && !favorites.size) {
         els.emptyTitle.textContent = "收藏夹还是空的";
-        els.emptyDesc.textContent = "点击软件卡片右上角的星标，把常用工具收进来。";
+        els.emptyDesc.textContent = "点击软件卡片右上角的书签，把常用工具收进来。";
       } else if (state.query) {
         els.emptyTitle.textContent = `没有找到「${state.query}」`;
         els.emptyDesc.textContent = "换一个关键词，或者清空搜索看看全部软件。";
       } else {
-        els.emptyTitle.textContent = "这个分类还没有内容";
+        els.emptyTitle.textContent = "当前分类下没有匹配的软件";
         els.emptyDesc.textContent = "换个分类看看，或者推荐一个项目给我们。";
       }
     }
 
-    els.resultCount.textContent = filtered
-      ? `筛选出 ${list.length} / ${APPS.length} 款`
-      : `共 ${list.length} 款`;
-
+    els.resultCount.innerHTML = `<span class="sr-only">共 </span>${list.length}<span class="sr-only"> 款软件</span>`;
     updateChips();
   }
 
@@ -415,7 +363,7 @@
     syncModalFavorite();
     updateChips();
 
-    if (state.favOnly && !added) render(false);
+    if (state.favOnly && !added) render();
 
     toast(added ? `已收藏「${app.name}」` : `已取消收藏「${app.name}」`);
     return added;
@@ -432,10 +380,7 @@
     currentApp = app;
     lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
-    els.modalPanel.style.setProperty("--c1", category.c1 || "#6aa6ff");
-    els.modalPanel.style.setProperty("--c2", category.c2 || "#a78bfa");
-
-    els.modalIcon.textContent = app.icon || "📦";
+    els.modalIcon.innerHTML = appIcon(app);
     els.modalTitle.textContent = app.name;
     els.modalRepo.textContent = app.repo;
     els.modalRepo.href = repoUrl(app);
@@ -446,7 +391,6 @@
     els.modalCat.textContent = category.name || "—";
 
     els.modalLicense.textContent = app.license || "未标注";
-    els.modalLicense.className = `license ${licenseClass(app.license)}`;
     els.modalLicense.title = `许可证：${app.license || "未标注"}`;
 
     els.modalVersion.textContent = version.label;
@@ -524,7 +468,7 @@
   function applyTheme(theme, persist = true) {
     document.documentElement.setAttribute("data-theme", theme);
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", theme === "light" ? "#f5f7fb" : "#060911");
+    if (meta) meta.setAttribute("content", theme === "light" ? "#f6f8fc" : "#101623");
 
     if (els.themeToggle) {
       const label = theme === "light" ? "切换到深色主题" : "切换到浅色主题";
@@ -545,7 +489,7 @@
 
   function detectRepoUrl() {
     const configured = SITE.repo.trim().replace(/\/$/, "");
-    if (!configured.includes("your-username")) return configured;
+    if (configured) return configured;
 
     const host = window.location.hostname;
     if (host.endsWith(".github.io")) {
@@ -555,7 +499,7 @@
       return `https://github.com/${owner}`;
     }
 
-    return configured;
+    return "https://github.com/phoenixlucky/WindowsAlter";
   }
 
   function initRepoLinks() {
@@ -589,18 +533,18 @@
     state.favOnly = false;
     els.searchInput.value = "";
     els.searchWrap.classList.remove("has-value");
-    render(false);
-    els.searchInput.focus({ preventScroll: true });
+    render();
+    $(".chip", els.chips).focus();
   }
 
   function applyQuery(value, shouldScroll = false) {
     state.query = value;
     els.searchInput.value = value;
     els.searchWrap.classList.toggle("has-value", Boolean(value));
-    render(false);
+    render();
 
     if (shouldScroll) {
-      $("#library").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("#library").scrollIntoView({ block: "start" });
     }
   }
 
@@ -609,7 +553,7 @@
       const value = event.target.value;
       state.query = value;
       els.searchWrap.classList.toggle("has-value", Boolean(value));
-      render(false);
+      render();
     });
 
     els.searchClear.addEventListener("click", () => {
@@ -619,27 +563,51 @@
 
     $$("[data-quick]").forEach((button) => {
       button.addEventListener("click", () => {
+        state.category = "all";
+        state.favOnly = false;
         applyQuery(button.dataset.quick, true);
       });
     });
+
+    const about = $("#about");
+    const navLinks = $$(".nav a");
+    const observer = new IntersectionObserver(([entry]) => {
+      navLinks.forEach((link) => {
+        if (link.hash === (entry.isIntersecting ? "#about" : "#library")) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    });
+    observer.observe(about);
 
     els.chips.addEventListener("click", (event) => {
       const chip = event.target.closest(".chip");
       if (!chip) return;
 
-      if (chip.dataset.favOnly) {
-        state.favOnly = !state.favOnly;
-      } else {
-        state.category = chip.dataset.cat;
-        state.favOnly = false;
-      }
+      state.category = chip.dataset.cat;
+      render();
+    });
 
-      render(true);
+    $$('a[href="#library"]').forEach((link) => link.addEventListener("click", clearFilters));
+
+    els.favorites.addEventListener("click", () => {
+      state.favOnly = !state.favOnly;
+      state.category = "all";
+      applyQuery("", true);
+    });
+
+    $$("[data-view]").forEach((button) => {
+      button.addEventListener("click", () => {
+        els.grid.classList.toggle("list", button.dataset.view === "list");
+        $$("[data-view]").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+      });
     });
 
     els.sortSelect.addEventListener("change", (event) => {
       state.sort = event.target.value;
-      render(true);
+      render();
     });
 
     els.randomBtn.addEventListener("click", () => {
@@ -665,16 +633,7 @@
       if (card) openModal(card.dataset.id);
     });
 
-    els.emptyReset.addEventListener("click", () => {
-      if (state.favOnly) {
-        state.favOnly = false;
-        render(false);
-      } else if (state.query) {
-        applyQuery("");
-      } else {
-        clearFilters();
-      }
-    });
+    els.emptyReset.addEventListener("click", clearFilters);
 
     els.modal.addEventListener("click", (event) => {
       if (event.target.closest("[data-close]")) closeModal();
@@ -697,7 +656,7 @@
     });
 
     els.toTop.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0 });
     });
 
     window.addEventListener(
@@ -765,7 +724,7 @@
 
     buildChips();
     bindEvents();
-    render(true);
+    render();
     initStats();
     initSyncTime();
     initRepoLinks();

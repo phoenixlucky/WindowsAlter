@@ -6,7 +6,7 @@
   <title>WindowsAlter · 好用的开源软件清单</title>
   <meta name="description" content="WindowsAlter 收录真正好用、持续维护的开源软件：文件管理、影音娱乐、开发工具与 AI 工具。少一点广告，多一点纯粹。">
   <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#070b14">
+  <meta name="theme-color" content="#f6f8fc">
   <meta property="og:title" content="WindowsAlter · 好用的开源软件清单">
   <meta property="og:description" content="一份为 Windows 而做的开源软件清单，只收录真正好用、持续维护的项目。">
   <meta property="og:type" content="website">
@@ -25,39 +25,34 @@
 <body>
   <a class="skip-link" href="#library">跳到软件库</a>
 
-  <div class="backdrop" aria-hidden="true">
-    <div class="backdrop-grid"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-  </div>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.6L5 21V4a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.2M3 12h.2M3 19h.2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2q3 0 5 4l4 6q1.5 2 4 2h3m-3-3 3 3-3 3M3 18h2q2 0 4-3m5-6q1.5-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+  </svg>
 
   <header class="site-header" id="siteHeader">
-    <div class="header-inner">
+    <div class="header-inner wrap">
       <a class="brand" href="#" aria-label="WindowsAlter 首页">
-        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true">
-          <defs>
-            <linearGradient id="logoGradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#7cb2ff"></stop>
-              <stop offset="1" stop-color="#a78bfa"></stop>
-            </linearGradient>
-          </defs>
-          <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#logoGradient)" opacity=".14"></rect>
-          <path d="M4.5 4.5h6.4v6.4H4.5zM13.1 4.5h6.4v6.4h-6.4zM4.5 13.1h6.4v6.4H4.5zM13.1 13.1h6.4v6.4h-6.4z" fill="url(#logoGradient)"></path>
-        </svg>
+        <img class="logo-mark" src="assets/img/favicon.svg" width="34" height="34" alt="">
         <span class="brand-name">Windows<em>Alter</em></span>
-        <span class="brand-badge">OS LIST</span>
       </a>
-
       <nav class="nav" aria-label="主导航">
-        <a href="#library">软件库</a>
+        <a href="#library" aria-current="location">软件库</a>
         <a href="#about">收录标准</a>
-        <a class="nav-github" href="#" data-repo-link target="_blank" rel="noopener">
-          GitHub
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5h6.5V10M12.5 3.5 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
       </nav>
-
+      <button class="favorites" id="favorites" type="button" aria-pressed="false" aria-label="我的收藏">
+        <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg><span>我的收藏</span><span id="favCount">0</span>
+      </button>
+      <a class="nav-github" href="#" data-repo-link target="_blank" rel="noopener" aria-label="GitHub 仓库">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.22.7-3.9-1.36-3.9-1.36-.53-1.34-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.72 1.26 3.38.96.1-.75.41-1.26.74-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.45-2.3 1.19-3.11-.12-.3-.51-1.48.11-3.07 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.59.24 2.77.12 3.07.74.81 1.19 1.84 1.19 3.11 0 4.46-2.72 5.43-5.3 5.72.42.36.79 1.06.79 2.14v3.19c0 .31.21.67.8.55A11.6 11.6 0 0 0 12 .7Z"/></svg>
+        <span>GitHub</span>
+      </a>
       <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换深色 / 浅色主题" title="切换主题">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
           <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
@@ -72,92 +67,59 @@
 
   <main>
     <section class="hero">
-      <div class="hero-badge">
-        <span class="pulse" aria-hidden="true"></span>
-        Curated Open Source
-      </div>
-
-      <h1>Windows<span class="grad">Alter</span></h1>
-
-      <p class="hero-lead">一份为 Windows 而做的<strong>开源软件清单</strong></p>
-      <p class="hero-desc">从文件管理到 AI 工具，只收录真正好用、持续维护的开源项目。<br class="desktop-only">版本与更新时间自动跟进，少一点广告，多一点纯粹。</p>
-
-      <div class="search" id="searchWrap">
-        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-          <path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-        <label class="sr-only" for="searchInput">搜索软件</label>
-        <input id="searchInput" type="search" placeholder="搜索软件、用途或标签，例如：文件管理 / 音乐 / AI" autocomplete="off" spellcheck="false">
-        <kbd class="search-kbd" aria-hidden="true">/</kbd>
-        <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
-      </div>
-
-      <div class="quick">
-        <span>试试：</span>
-        <button type="button" data-quick="文件管理">文件管理</button>
-        <button type="button" data-quick="音乐">音乐</button>
-        <button type="button" data-quick="AI">AI</button>
-        <button type="button" data-quick="React">React</button>
-      </div>
-
-      <div class="hero-stats" aria-label="清单统计">
-        <div class="stat">
-          <span class="stat-value" id="statApps">0</span>
-          <span class="stat-label">收录软件</span>
+      <div class="wrap">
+        <h1>发现好用的<span>开源软件</span></h1>
+        <p class="hero-desc">为 Windows 精选 <strong id="statApps">—</strong> 款软件，覆盖 <strong id="statCats">—</strong> 个分类，每周更新。</p>
+        <div class="search" id="searchWrap">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <label class="sr-only" for="searchInput">搜索软件</label>
+          <input id="searchInput" type="search" placeholder="搜索软件名称、用途或标签…" autocomplete="off" spellcheck="false">
+          <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
         </div>
-        <div class="stat">
-          <span class="stat-value" id="statCats">0</span>
-          <span class="stat-label">覆盖分类</span>
-        </div>
-        <div class="stat">
-          <span class="stat-value">0</span>
-          <span class="stat-label">广告</span>
-        </div>
-        <div class="stat">
-          <span class="stat-value">100<small>%</small></span>
-          <span class="stat-label">源码公开</span>
+        <div class="quick">
+          <span>热门搜索</span>
+          <button type="button" data-quick="文件管理">文件管理</button>
+          <button type="button" data-quick="远程桌面">远程桌面</button>
+          <button type="button" data-quick="音乐">音乐</button>
+          <button type="button" data-quick="AI">AI</button>
+          <button type="button" data-quick="React">React</button>
         </div>
       </div>
     </section>
 
     <section class="library" id="library" aria-labelledby="libraryTitle">
-      <div class="library-head">
-        <div>
-          <p class="kicker">The Library</p>
-          <h2 id="libraryTitle">开源软件库</h2>
-        </div>
-        <p class="library-count" id="resultCount" aria-live="polite">共 0 款</p>
+      <div class="category-bar">
+        <div class="chips wrap" id="chips" role="group" aria-label="按分类筛选"></div>
       </div>
-
-      <div class="toolbar">
-        <div class="chips" id="chips" role="group" aria-label="按分类筛选"></div>
-
-        <div class="toolbar-actions">
-          <button class="random-btn" id="randomBtn" type="button" title="随机打开一款软件">
-            <span aria-hidden="true">🎲</span> 随机推荐
-          </button>
-          <div class="sort">
-            <label for="sortSelect">排序</label>
-            <div class="select-wrap">
-              <select id="sortSelect">
-                <option value="stars">星标最多</option>
-                <option value="curated">精选排序</option>
-                <option value="updated">最近更新</option>
-                <option value="name">名称 A-Z</option>
-              </select>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-          </div>
+      <div class="toolbar wrap">
+        <h2 id="libraryTitle">全部软件</h2>
+        <span class="library-count" id="resultCount" aria-live="polite" aria-atomic="true"></span>
+        <button class="random-btn" id="randomBtn" type="button" title="随机打开一款软件" aria-label="随机推荐">
+          <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span>随机推荐</span>
+        </button>
+        <div class="sort">
+          <label class="sr-only" for="sortSelect">排序</label>
+          <select id="sortSelect">
+            <option value="stars">星标最多</option>
+            <option value="curated">精选排序</option>
+            <option value="updated">最近更新</option>
+            <option value="name">名称 A-Z</option>
+          </select>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="views" role="group" aria-label="显示方式">
+          <button type="button" data-view="grid" aria-pressed="true" aria-label="网格视图" title="网格视图"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+          <button type="button" data-view="list" aria-pressed="false" aria-label="列表视图" title="列表视图"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
         </div>
       </div>
 
-      <div class="grid" id="grid"></div>
+      <div class="grid wrap" id="grid"></div>
 
-      <div class="empty" id="empty" hidden>
-        <div class="empty-icon" aria-hidden="true">🛰️</div>
+      <div class="empty wrap" id="empty" hidden>
+        <div class="empty-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></div>
         <h3 id="emptyTitle">没有找到匹配的软件</h3>
         <p id="emptyDesc">换个关键词，或者看看其他分类。</p>
         <button class="btn" id="emptyReset" type="button">清除筛选</button>
@@ -168,35 +130,34 @@
       </noscript>
     </section>
 
-    <section class="about" id="about" aria-labelledby="aboutTitle">
+    <section class="about wrap" id="about" aria-labelledby="aboutTitle">
       <div class="about-head">
-        <p class="kicker">How We Pick</p>
         <h2 id="aboutTitle">收录标准</h2>
         <p>不追求数量，只在意它是否真的能让 Windows 更好用。</p>
       </div>
 
       <div class="about-grid">
         <article class="about-card">
-          <div class="about-icon" aria-hidden="true">🔍</div>
-          <h3>人工挑过一遍</h3>
-          <p>看过 README、更新频率和 Issue 区，拒绝下载即吃灰的僵尸仓库。</p>
+          <div class="about-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></div>
+          <h3>人工筛选</h3>
+          <p>查看项目文档、更新频率和问题反馈，优先选择仍在维护的软件。</p>
         </article>
         <article class="about-card">
-          <div class="about-icon" aria-hidden="true">🧬</div>
+          <div class="about-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></div>
           <h3>开源、透明、可查</h3>
           <p>优先收录许可证清晰、代码公开、可以自行编译和审计的项目。</p>
         </article>
         <article class="about-card">
-          <div class="about-icon" aria-hidden="true">🔄</div>
-          <h3>跟着体验更新</h3>
-          <p>清单会随使用体验不断增删，过期或变质项目会被请出去。</p>
+          <div class="about-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
+          <h3>持续更新</h3>
+          <p>每周同步 GitHub 版本和星标数据，根据使用体验调整清单。</p>
         </article>
       </div>
 
       <div class="cta">
         <div class="cta-text">
           <h3>有好用的开源软件？</h3>
-          <p>把项目链接发到 GitHub Issue，一起把这份清单养大。</p>
+          <p>欢迎通过 GitHub Issue 分享项目链接。</p>
         </div>
         <a class="btn primary" href="#" data-issues-link target="_blank" rel="noopener">
           推荐软件
@@ -207,12 +168,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-inner">
+    <div class="footer-inner wrap">
       <div class="footer-brand">
-        <svg class="logo-mark" viewBox="0 0 24 24" aria-hidden="true">
-          <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#logoGradient)" opacity=".14"></rect>
-          <path d="M4.5 4.5h6.4v6.4H4.5zM13.1 4.5h6.4v6.4h-6.4zM4.5 13.1h6.4v6.4H4.5zM13.1 13.1h6.4v6.4h-6.4z" fill="url(#logoGradient)"></path>
-        </svg>
+        <img class="logo-mark" src="assets/img/favicon.svg" width="34" height="34" alt="">
         <div>
           <p class="footer-name">WindowsAlter</p>
           <p class="footer-tag">让 Windows 更好用一点。</p>
@@ -227,7 +185,7 @@
         <a href="#" data-repo-link target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
-    <div class="footer-bottom">
+    <div class="footer-bottom wrap">
       <span>© <span id="year">2026</span> WindowsAlter · Built with open source.</span>
       <span class="footer-dot" aria-hidden="true"></span>
       <span>Made for Windows</span>
@@ -242,13 +200,13 @@
 
   <div class="modal" id="modal" hidden>
     <div class="modal-backdrop" data-close></div>
-    <div class="modal-panel" id="modalPanel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="modal-close" type="button" data-close aria-label="关闭">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
       </button>
 
       <div class="modal-head">
-        <div class="app-icon modal-icon" id="modalIcon" aria-hidden="true">📦</div>
+        <div class="app-icon modal-icon" id="modalIcon" aria-hidden="true"></div>
         <div class="modal-titles">
           <h3 id="modalTitle">软件名称</h3>
           <a id="modalRepo" href="#" target="_blank" rel="noopener">owner/repo</a>
@@ -293,7 +251,7 @@
         <a class="btn" id="modalHome" href="#" target="_blank" rel="noopener" hidden>官网</a>
         <button class="btn" id="modalCopy" type="button">复制链接</button>
         <button class="btn fav-btn" id="modalFav" type="button" aria-pressed="false">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.6 5.27 5.82.85-4.21 4.1.99 5.79L12 16.88l-5.2 2.73.99-5.79-4.21-4.1 5.82-.85L12 3.6z"/></svg>
+          <svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>
           <span>收藏</span>
         </button>
       </div>
@@ -303,6 +261,7 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/apps.js"></script>
+  <script src="assets/js/icons.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 
 ## 功能
 
-- 分类 / 搜索 / 排序 / 收藏（收藏保存在浏览器本地）
+- 网格与列表视图 / 分类 / 搜索 / 排序 / 收藏（收藏保存在浏览器本地）
 - 深色 / 浅色主题，跟随系统并可手动切换
 - 卡片展示最新版本、更新时间、Star 数、许可证与支持平台
 - 详情弹窗：版本发布日期、官网、仓库链接、一键复制
@@ -53,7 +53,7 @@ python -m http.server 8000
 | `tags` | 是 | 标签数组，卡片最多显示 3 个 |
 | `license` | 是 | 许可证，如 `MIT`、`AGPL-3.0`、`未标注` |
 | `platforms` | 是 | 平台：`win` / `mac` / `linux` / `web` / `ios` / `android` / `all` |
-| `icon` | 否 | emoji 图标，默认 📦 |
+| `icon` | 否 | 本地图标优先，未配置时使用该 emoji，默认 📦 |
 | `homepage` | 否 | 官网地址，有值时弹窗显示「官网」按钮 |
 
 分类在同一个文件的 `categories` 数组中：
@@ -123,9 +123,10 @@ const SITE = {
 │   └── apps.json              # 软件与分类数据（唯一数据源）
 ├── assets/
 │   ├── css/style.css
-│   ├── img/favicon.svg
+│   ├── img/                   # 站点图标、首屏插画与软件图标
 │   └── js/
 │       ├── apps.js            # 由 sync.mjs 生成，请勿手改
+│       ├── icons.js           # 分类、平台和软件图标
 │       └── main.js            # 搜索、筛选、收藏、弹窗、主题
 ├── scripts/
 │   └── sync.mjs               # GitHub 元数据同步脚本
@@ -134,6 +135,10 @@ const SITE = {
 ├── package.json
 └── .nojekyll
 ```
+
+## 图标来源
+
+软件图标仅用于标识对应项目，原始文件见 [PowerToys](https://github.com/microsoft/PowerToys/blob/main/doc/images/icons/PowerToys%20icon/PNG/PowerToysAppList.targetsize-256.png)、[RustDesk](https://github.com/rustdesk/rustdesk/blob/master/res/128x128.png)、[OpenCut](https://github.com/OpenCut-app/OpenCut/blob/main/brand/marks/icon.svg)、[Stirling-PDF](https://github.com/Stirling-Tools/Stirling-PDF/blob/main/docs/stirling.svg) 与 [Jellyfin](https://github.com/jellyfin/jellyfin-ux/blob/master/branding/SVG/icon-transparent.svg)（Jellyfin contributors，[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)，未修改）。
 
 ## 说明
 
