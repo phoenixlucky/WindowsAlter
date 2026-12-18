@@ -1,10 +1,10 @@
 /* 由 scripts/sync.mjs 自动生成，请勿直接编辑。
  * 修改软件信息请编辑 data/apps.json，然后运行 npm run sync。
- * 同步时间：2026-12-18T15:04:20.040Z
+ * 同步时间：2026-12-18T15:07:19.644Z
  */
 
 const META = {
-  "syncedAt": "2026-12-18T15:04:20.040Z",
+  "syncedAt": "2026-12-18T15:07:19.644Z",
   "source": "github-api"
 };
 
@@ -78,7 +78,7 @@ const APPS = [
     ],
     "icon": "🗂️",
     "homepage": "https://rustyfiles.com",
-    "stars": 14634,
+    "stars": 14636,
     "version": "v1.3.0",
     "versionSource": "release",
     "publishedAt": "2026-12-17T15:43:55Z",
@@ -103,7 +103,7 @@ const APPS = [
     ],
     "icon": "📈",
     "homepage": "https://argustask.com",
-    "stars": 25670,
+    "stars": 25676,
     "version": "v0.9.1",
     "versionSource": "release",
     "publishedAt": "2026-12-17T20:01:33Z",
@@ -159,7 +159,7 @@ const APPS = [
     "version": "v1.1.32",
     "versionSource": "release",
     "publishedAt": "2026-12-15T08:21:45Z",
-    "updatedAt": "2026-12-18T14:30:49Z",
+    "updatedAt": "2026-12-18T15:04:11Z",
     "language": "Rust",
     "archived": false
   },
@@ -204,7 +204,7 @@ const APPS = [
       "win"
     ],
     "icon": "📂",
-    "stars": 18030,
+    "stars": 18035,
     "version": "v0.14.0",
     "versionSource": "release",
     "publishedAt": "2026-12-18T07:07:02Z",
@@ -228,7 +228,7 @@ const APPS = [
       "win"
     ],
     "icon": "🪟",
-    "stars": 6239,
+    "stars": 6240,
     "version": "v0.8.5",
     "versionSource": "release",
     "publishedAt": "2026-12-17T19:36:29Z",
@@ -376,7 +376,7 @@ const APPS = [
     ],
     "icon": "🧺",
     "homepage": "https://roomy.krezio.xyz",
-    "stars": 1916,
+    "stars": 1917,
     "version": "v0.1.9",
     "versionSource": "release",
     "publishedAt": "2026-12-16T11:23:45Z",
@@ -402,7 +402,7 @@ const APPS = [
     ],
     "icon": "🖐️",
     "homepage": "https://microsoft.github.io/FreeHand/",
-    "stars": 13274,
+    "stars": 13276,
     "version": "v0.1.5",
     "versionSource": "tag",
     "publishedAt": null,
@@ -583,7 +583,7 @@ const APPS = [
     ],
     "icon": "⌨️",
     "homepage": "https://qingjian.app",
-    "stars": 8448,
+    "stars": 8450,
     "version": "v0.4.1",
     "versionSource": "release",
     "publishedAt": "2026-12-12T07:03:00Z",
@@ -666,7 +666,7 @@ const APPS = [
     "version": "1.5.5",
     "versionSource": "release",
     "publishedAt": "2026-12-08T11:40:02Z",
-    "updatedAt": "2026-12-18T15:03:28Z",
+    "updatedAt": "2026-12-18T15:06:58Z",
     "language": "Rust",
     "archived": false
   },
@@ -686,7 +686,7 @@ const APPS = [
       "win"
     ],
     "icon": "🛫",
-    "stars": 7387,
+    "stars": 7386,
     "version": "3.03.100",
     "versionSource": "release",
     "publishedAt": "2026-09-28T11:14:16Z",
@@ -1131,7 +1131,7 @@ const APPS = [
     ],
     "icon": "🎥",
     "homepage": "https://hyperframes.studio",
-    "stars": 109950,
+    "stars": 109952,
     "version": "v0.10.46",
     "versionSource": "release",
     "publishedAt": "2026-12-15T11:08:02Z",
@@ -1158,7 +1158,7 @@ const APPS = [
       "web"
     ],
     "icon": "🧱",
-    "stars": 32037,
+    "stars": 32041,
     "version": "v0.4.7",
     "versionSource": "release",
     "publishedAt": "2026-12-14T08:53:40Z",
@@ -1210,7 +1210,7 @@ const APPS = [
     ],
     "icon": "🧑‍💻",
     "homepage": "https://rscode.app",
-    "stars": 13248,
+    "stars": 13250,
     "version": "v1.151.0.4",
     "versionSource": "release",
     "publishedAt": "2026-12-18T08:44:59Z",
@@ -1291,7 +1291,7 @@ const APPS = [
     ],
     "icon": "🛰️",
     "homepage": "https://tailremote.com",
-    "stars": 10908,
+    "stars": 10909,
     "version": "v2.2.0",
     "versionSource": "release",
     "publishedAt": "2026-12-16T16:15:46Z",
@@ -1341,7 +1341,7 @@ const APPS = [
     ],
     "icon": "🏝️",
     "homepage": "https://apps.microsoft.com/detail/9P2959VB9726",
-    "stars": 1550,
+    "stars": 1551,
     "version": "v1.3.0",
     "versionSource": "release",
     "publishedAt": "2026-12-15T21:10:39Z",
@@ -1395,7 +1395,7 @@ const APPS = [
     ],
     "icon": "🪂",
     "homepage": "https://freefall.run",
-    "stars": 29188,
+    "stars": 29197,
     "version": "v0.3.0",
     "versionSource": "release",
     "publishedAt": "2026-12-17T06:43:31Z",
@@ -1450,7 +1450,7 @@ const APPS = [
     ],
     "icon": "🕵️",
     "homepage": "https://obscura.sh",
-    "stars": 41772,
+    "stars": 41774,
     "version": "v0.2.9",
     "versionSource": "release",
     "publishedAt": "2026-12-10T13:15:33Z",
@@ -1668,7 +1668,7 @@ const APPS = [
     "version": "cua-spaces-v0.41.76",
     "versionSource": "release",
     "publishedAt": "2026-12-14T22:39:16Z",
-    "updatedAt": "2026-12-18T14:23:55Z",
+    "updatedAt": "2026-12-18T15:07:11Z",
     "language": "Rust",
     "archived": false
   },
@@ -1796,7 +1796,7 @@ const APPS = [
     ],
     "icon": "💰",
     "homepage": "https://aitoearn.ai/",
-    "stars": 30215,
+    "stars": 30216,
     "version": "v2.5.0",
     "versionSource": "release",
     "publishedAt": "2026-06-24T05:13:17Z",
@@ -1881,7 +1881,7 @@ const APPS = [
     "version": "v2.6.4",
     "versionSource": "release",
     "publishedAt": "2026-12-18T11:30:33Z",
-    "updatedAt": "2026-12-18T14:59:32Z",
+    "updatedAt": "2026-12-18T15:06:02Z",
     "language": "Rust",
     "archived": false
   },
@@ -1960,7 +1960,7 @@ const APPS = [
     ],
     "icon": "🛠️",
     "homepage": "https://winutil.christitus.com/",
-    "stars": 68026,
+    "stars": 68028,
     "version": "26.12.13",
     "versionSource": "release",
     "publishedAt": "2026-12-13T20:06:59Z",
@@ -1988,12 +1988,38 @@ const APPS = [
     ],
     "icon": "🪶",
     "homepage": "https://winc.si",
-    "stars": 4747,
+    "stars": 4748,
     "version": "v0.3.798",
     "versionSource": "release",
     "publishedAt": "2026-12-18T07:04:00Z",
     "updatedAt": "2026-12-18T14:59:00Z",
     "language": "Rust",
+    "archived": false
+  },
+  {
+    "id": "reinstall",
+    "name": "reinstall",
+    "repo": "bin456789/reinstall",
+    "desc": "一键 VPS 系统重装脚本：支持 Linux / Windows 任意方向重装、20 种常见发行版与官方原版 Windows ISO，自动配置 IP 与 VirtIO 驱动，适配 BIOS / EFI / ARM 及低配小鸡。",
+    "category": "system",
+    "tags": [
+      "VPS",
+      "重装系统",
+      "DD",
+      "网络安装"
+    ],
+    "license": "GPL-3.0",
+    "platforms": [
+      "linux",
+      "win"
+    ],
+    "icon": "🔄",
+    "stars": 14534,
+    "version": "main",
+    "versionSource": "branch",
+    "publishedAt": null,
+    "updatedAt": "2026-12-11T13:36:53Z",
+    "language": "Shell",
     "archived": false
   }
 ];
