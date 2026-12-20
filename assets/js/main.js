@@ -125,8 +125,23 @@
     return PLATFORM_LABELS[platform] || platform;
   }
 
+  const SPECIAL_TAGS = {
+    "实测": "verified",
+    "推荐使用": "recommend",
+    "半成品": "warning",
+    "BUG较多": "danger",
+  };
+
   function tagHTML(tag) {
-    return `<span class="tag">${escapeHTML(tag)}</span>`;
+    const tone = SPECIAL_TAGS[tag];
+    return `<span class="tag${tone ? ` tag-${tone}` : ""}">${escapeHTML(tag)}</span>`;
+  }
+
+  function cardTags(app) {
+    const tags = app.tags || [];
+    const special = tags.filter((tag) => SPECIAL_TAGS[tag]);
+    const normal = tags.filter((tag) => !SPECIAL_TAGS[tag]).slice(0, 3);
+    return [...special, ...normal];
   }
 
   function platformsFull(app) {
@@ -265,8 +280,7 @@
   function cardHTML(app) {
     const version = versionMeta(app);
     const isFav = favorites.has(app.id);
-    const tags = (app.tags || [])
-      .slice(0, 3)
+    const tags = cardTags(app)
       .map((tag) => tagHTML(tag))
       .join("");
 
