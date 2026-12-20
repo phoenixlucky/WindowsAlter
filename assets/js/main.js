@@ -33,11 +33,13 @@
   const state = {
     query: "",
     category: "all",
+    tag: "",
     sort: "stars",
     favOnly: false,
   };
 
   const favorites = new Set(loadFavorites());
+  let tagsExpanded = false;
   let currentApp = null;
   let lastFocused = null;
   let toastTimer = 0;
@@ -52,6 +54,9 @@
     searchInput: $("#searchInput"),
     searchClear: $("#searchClear"),
     chips: $("#chips"),
+    categoryFilters: $("#categoryFilters"),
+    tagFilters: $("#tagFilters"),
+    tagMore: $("#tagMore"),
     favorites: $("#favorites"),
     libraryTitle: $("#libraryTitle"),
     grid: $("#grid"),
@@ -131,17 +136,25 @@
     "半成品": "warning",
     "BUG较多": "danger",
   };
+  const SPECIAL_TAG_ORDER = ["实测", "推荐使用", "半成品", "BUG较多"];
+  const TAG_PREVIEW_LIMIT = 12;
 
   function tagHTML(tag) {
     const tone = SPECIAL_TAGS[tag];
-    return `<span class="tag${tone ? ` tag-${tone}` : ""}">${escapeHTML(tag)}</span>`;
+    return `<span class="tag${tone ? ` tag-${tone}` : " tag-normal"}">${escapeHTML(tag)}</span>`;
+  }
+
+  function orderedTags(app, normalLimit = Infinity) {
+    const tags = (app.tags || []).filter((tag, index, list) => list.indexOf(tag) === index);
+    const special = tags
+      .filter((tag) => SPECIAL_TAGS[tag])
+      .sort((a, b) => SPECIAL_TAG_ORDER.indexOf(a) - SPECIAL_TAG_ORDER.indexOf(b));
+    const normal = tags.filter((tag) => !SPECIAL_TAGS[tag]).slice(0, normalLimit);
+    return [...normal, ...special];
   }
 
   function cardTags(app) {
-    const tags = app.tags || [];
-    const special = tags.filter((tag) => SPECIAL_TAGS[tag]);
-    const normal = tags.filter((tag) => !SPECIAL_TAGS[tag]).slice(0, 3);
-    return [...special, ...normal];
+    return orderedTags(app, 3);
   }
 
   function platformsFull(app) {
@@ -217,6 +230,7 @@
 
     let list = APPS.filter((app) => {
       if (state.category !== "all" && app.category !== state.category) return false;
+      if (state.tag && !(app.tags || []).includes(state.tag)) return false;
       if (state.favOnly && !favorites.has(app.id)) return false;
       if (!query) return true;
 
@@ -273,8 +287,76 @@
     $$(".chip", els.chips).forEach((chip) => {
       chip.setAttribute("aria-pressed", String(chip.dataset.cat === state.category));
     });
+    if (els.categoryFilters) {
+      $$("[data-cat]", els.categoryFilters).forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.cat === state.category));
+      });
+    }
+    if (els.tagFilters) {
+      $$("[data-tag]", els.tagFilters).forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.tag === state.tag));
+      });
+    }
     els.favorites.setAttribute("aria-pressed", String(state.favOnly));
     $("#favCount").textContent = String(favorites.size);
+  }
+
+  function tagEntries() {
+    const counts = new Map();
+    APPS.forEach((app) => {
+      (app.tags || []).forEach((tag) => {
+        counts.set(tag, (counts.get(tag) || 0) + 1);
+      });
+    });
+    const rank = (tag) => {
+      const index = SPECIAL_TAG_ORDER.indexOf(tag);
+      return index === -1 ? SPECIAL_TAG_ORDER.length : index;
+    };
+    return [...counts.entries()].sort((a, b) => {
+      const byRank = rank(a[0]) - rank(b[0]);
+      if (byRank) return byRank;
+      return b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN");
+    });
+  }
+
+  function renderTagFilters() {
+    if (!els.tagFilters) return;
+    const entries = tagEntries();
+    let visible = tagsExpanded ? entries : entries.slice(0, TAG_PREVIEW_LIMIT);
+    if (!tagsExpanded && state.tag && !visible.some(([tag]) => tag === state.tag)) {
+      const selected = entries.find(([tag]) => tag === state.tag);
+      if (selected) visible = [...visible, selected];
+    }
+
+    els.tagFilters.innerHTML = visible.map(([tag, count]) => {
+      const tone = SPECIAL_TAGS[tag];
+      return `<button class="filter-btn filter-tag" type="button" data-tag="${escapeHTML(tag)}"${tone ? ` data-tone="${tone}"` : ""} aria-pressed="false">
+        <span class="filter-tag-name">${escapeHTML(tag)}</span><span class="filter-count">${count}</span>
+      </button>`;
+    }).join("");
+
+    if (els.tagMore) {
+      els.tagMore.hidden = entries.length <= TAG_PREVIEW_LIMIT;
+      els.tagMore.setAttribute("aria-expanded", String(tagsExpanded));
+      els.tagMore.textContent = tagsExpanded ? "收起标签" : `显示全部标签 (${entries.length})`;
+    }
+  }
+
+  function buildSidebar() {
+    if (els.categoryFilters) {
+      const counts = new Map();
+      APPS.forEach((app) => {
+        counts.set(app.category, (counts.get(app.category) || 0) + 1);
+      });
+      const categories = [{ id: "all", name: "全部" }, ...CATEGORIES.filter((c) => counts.has(c.id))];
+      els.categoryFilters.innerHTML = categories.map(({ id, name }) => {
+        const count = id === "all" ? APPS.length : counts.get(id);
+        return `<button class="filter-btn" type="button" data-cat="${escapeHTML(id)}" aria-pressed="false">
+          <span>${escapeHTML(name)}</span><span class="filter-count">${count}</span>
+        </button>`;
+      }).join("");
+    }
+    renderTagFilters();
   }
 
   function cardHTML(app) {
@@ -319,7 +401,15 @@
   function render() {
     const list = getFilteredApps();
     const category = categoryById[state.category]?.name;
-    els.libraryTitle.textContent = state.favOnly ? "我的收藏" : state.query ? "搜索结果" : category || "全部软件";
+    if (state.favOnly) {
+      els.libraryTitle.textContent = "我的收藏";
+    } else if (state.query) {
+      els.libraryTitle.textContent = "搜索结果";
+    } else if (state.tag) {
+      els.libraryTitle.textContent = category ? `${category} · ${state.tag}` : `标签：${state.tag}`;
+    } else {
+      els.libraryTitle.textContent = category || "全部软件";
+    }
     els.grid.innerHTML = list.map(cardHTML).join("");
     els.grid.hidden = list.length === 0;
     els.empty.hidden = list.length > 0;
@@ -332,8 +422,8 @@
         els.emptyTitle.textContent = `没有找到「${state.query}」`;
         els.emptyDesc.textContent = "换一个关键词，或者清空搜索看看全部软件。";
       } else {
-        els.emptyTitle.textContent = "当前分类下没有匹配的软件";
-        els.emptyDesc.textContent = "换个分类看看，或者推荐一个项目给我们。";
+        els.emptyTitle.textContent = "当前筛选下没有匹配的软件";
+        els.emptyDesc.textContent = "换个分类或标签看看，或者推荐一个项目给我们。";
       }
     }
 
@@ -399,7 +489,7 @@
     els.modalRepo.textContent = app.repo;
     els.modalRepo.href = repoUrl(app);
     els.modalDesc.textContent = app.desc;
-    els.modalTags.innerHTML = (app.tags || [])
+    els.modalTags.innerHTML = orderedTags(app)
       .map((tag) => tagHTML(tag))
       .join("");
     els.modalCat.textContent = category.name || "—";
@@ -544,6 +634,7 @@
   function clearFilters() {
     state.query = "";
     state.category = "all";
+    state.tag = "";
     state.favOnly = false;
     els.searchInput.value = "";
     els.searchWrap.classList.remove("has-value");
@@ -578,6 +669,7 @@
     $$("[data-quick]").forEach((button) => {
       button.addEventListener("click", () => {
         state.category = "all";
+        state.tag = "";
         state.favOnly = false;
         applyQuery(button.dataset.quick, true);
       });
@@ -604,11 +696,32 @@
       render();
     });
 
+    els.categoryFilters?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-cat]");
+      if (!button) return;
+      state.category = button.dataset.cat;
+      render();
+    });
+
+    els.tagFilters?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-tag]");
+      if (!button) return;
+      state.tag = state.tag === button.dataset.tag ? "" : button.dataset.tag;
+      render();
+    });
+
+    els.tagMore?.addEventListener("click", () => {
+      tagsExpanded = !tagsExpanded;
+      renderTagFilters();
+      render();
+    });
+
     $$('a[href="#library"]').forEach((link) => link.addEventListener("click", clearFilters));
 
     els.favorites.addEventListener("click", () => {
       state.favOnly = !state.favOnly;
       state.category = "all";
+      state.tag = "";
       applyQuery("", true);
     });
 
@@ -737,6 +850,7 @@
     $("#year").textContent = String(new Date().getFullYear());
 
     buildChips();
+    buildSidebar();
     bindEvents();
     render();
     initStats();

@@ -162,6 +162,34 @@ h1 span, .hero-desc strong { color:var(--blue) }
 .views svg { width:18px; height:18px; stroke-width:2 }
 .views [aria-pressed="true"] { background:var(--tint); color:var(--blue) }
 
+/* 侧边栏筛选 */
+.library-layout { display:grid; grid-template-columns:216px minmax(0,1fr); gap:24px; align-items:start }
+.sidebar {
+  position:sticky; top:calc(var(--bar) + 18px); max-height:calc(100dvh - var(--bar) - 36px); overflow-y:auto;
+  padding:14px; background:var(--panel); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow);
+  scrollbar-width:thin;
+}
+.sidebar-group + .sidebar-group { margin-top:14px; padding-top:12px; border-top:1px solid var(--line) }
+.sidebar-title { font-size:12px; font-weight:700; color:var(--muted); letter-spacing:.04em; margin-bottom:8px }
+.filter-list { display:flex; flex-direction:column; gap:2px }
+.filter-btn {
+  display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%;
+  padding:6px 8px; border-radius:8px; color:var(--text); font-size:13px; line-height:1.4; text-align:left;
+}
+.filter-btn:hover { background:var(--soft) }
+.filter-btn[aria-pressed="true"] { background:var(--tint); color:var(--blue); font-weight:600 }
+.filter-count { flex:none; font-size:11px; font-weight:500; color:var(--muted); font-variant-numeric:tabular-nums }
+.filter-btn[aria-pressed="true"] .filter-count { color:var(--blue) }
+.filter-tag-name { display:inline-flex; align-items:center; gap:7px; min-width:0; overflow-wrap:anywhere }
+.filter-tag[data-tone] .filter-tag-name { font-weight:600 }
+.filter-tag[data-tone] .filter-tag-name::before { content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor }
+.filter-tag[data-tone="verified"] .filter-tag-name { color:var(--tag-verified) }
+.filter-tag[data-tone="recommend"] .filter-tag-name { color:var(--tag-recommend) }
+.filter-tag[data-tone="warning"] .filter-tag-name { color:var(--tag-warning) }
+.filter-tag[data-tone="danger"] .filter-tag-name { color:var(--tag-danger) }
+.filter-more { margin-top:4px; padding:4px 8px; min-height:28px; font-size:12px; font-weight:600; color:var(--blue) }
+.filter-more:hover { text-decoration:underline; text-underline-offset:3px }
+
 /* 软件卡片 */
 .grid, .about-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px }
 .card,.about-card,.cta,.empty {
@@ -193,7 +221,7 @@ h1 span, .hero-desc strong { color:var(--blue) }
 }
 .tags { display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12px }
 .tag,.license { padding:3px 8px; line-height:1.5; border-radius:6px; background:var(--soft); color:var(--text); overflow-wrap:anywhere }
-.tag:first-child { color:var(--blue); background:var(--tint) }
+.tag.tag-normal:first-child { color:var(--blue); background:var(--tint) }
 .tag-verified,.tag-recommend,.tag-warning,.tag-danger { font-weight:600; box-shadow:inset 0 0 0 1px var(--tag-line) }
 .tag-verified { --tag-line:var(--tag-verified-line); color:var(--tag-verified); background:var(--tag-verified-bg) }
 .tag-recommend { --tag-line:var(--tag-recommend-line); color:var(--tag-recommend); background:var(--tag-recommend-bg) }
@@ -304,6 +332,25 @@ h1 span, .hero-desc strong { color:var(--blue) }
   .chip { height:60px }
   .nav { margin-left:34px; gap:24px }
   .footer-note { order:3; width:100% }
+}
+@media (max-width:900px) {
+  .library-layout { grid-template-columns:1fr; gap:0 }
+  .sidebar {
+    position:static; max-height:none; margin-top:16px; padding:14px;
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px;
+  }
+  .sidebar-group + .sidebar-group { margin-top:0; padding-top:0; padding-left:16px; border-top:0; border-left:1px solid var(--line) }
+  .filter-list { flex-direction:row; flex-wrap:wrap; gap:6px }
+  .filter-btn {
+    width:auto; min-height:32px; padding:5px 10px; gap:6px; font-size:12.5px;
+    border:1px solid var(--line); border-radius:999px; background:var(--soft);
+  }
+  .filter-btn[aria-pressed="true"] { border-color:var(--blue) }
+  .filter-more { margin-top:6px; padding-inline:4px }
+}
+@media (max-width:600px) {
+  .sidebar { grid-template-columns:1fr }
+  .sidebar-group + .sidebar-group { border-left:0; border-top:1px solid var(--line); padding-left:0; padding-top:14px }
 }
 @media (max-width:850px) {
   :root { --bar:60px }

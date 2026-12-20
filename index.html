@@ -94,40 +94,55 @@
       <div class="category-bar">
         <div class="chips wrap" id="chips" role="group" aria-label="按分类筛选"></div>
       </div>
-      <div class="toolbar wrap">
-        <h2 id="libraryTitle">全部软件</h2>
-        <span class="library-count" id="resultCount" aria-live="polite" aria-atomic="true"></span>
-        <button class="random-btn" id="randomBtn" type="button" title="随机打开一款软件" aria-label="随机推荐">
-          <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span>随机推荐</span>
-        </button>
-        <div class="sort">
-          <label class="sr-only" for="sortSelect">排序</label>
-          <select id="sortSelect">
-            <option value="stars">星标最多</option>
-            <option value="curated">精选排序</option>
-            <option value="updated">最近更新</option>
-            <option value="name">名称 A-Z</option>
-          </select>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </div>
-        <div class="views" role="group" aria-label="显示方式">
-          <button type="button" data-view="grid" aria-pressed="true" aria-label="网格视图" title="网格视图"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
-          <button type="button" data-view="list" aria-pressed="false" aria-label="列表视图" title="列表视图"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
+      <div class="library-layout wrap">
+        <aside class="sidebar" aria-label="分类与标签筛选">
+          <div class="sidebar-group">
+            <h3 class="sidebar-title">分类</h3>
+            <div class="filter-list" id="categoryFilters" role="group" aria-label="按分类筛选"></div>
+          </div>
+          <div class="sidebar-group">
+            <h3 class="sidebar-title">标签</h3>
+            <div class="filter-list filter-tags" id="tagFilters" role="group" aria-label="按标签筛选"></div>
+            <button class="filter-more" id="tagMore" type="button" aria-expanded="false">显示全部标签</button>
+          </div>
+        </aside>
+        <div class="library-main">
+          <div class="toolbar">
+            <h2 id="libraryTitle">全部软件</h2>
+            <span class="library-count" id="resultCount" aria-live="polite" aria-atomic="true"></span>
+            <button class="random-btn" id="randomBtn" type="button" title="随机打开一款软件" aria-label="随机推荐">
+              <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span>随机推荐</span>
+            </button>
+            <div class="sort">
+              <label class="sr-only" for="sortSelect">排序</label>
+              <select id="sortSelect">
+                <option value="stars">星标最多</option>
+                <option value="curated">精选排序</option>
+                <option value="updated">最近更新</option>
+                <option value="name">名称 A-Z</option>
+              </select>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="views" role="group" aria-label="显示方式">
+              <button type="button" data-view="grid" aria-pressed="true" aria-label="网格视图" title="网格视图"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+              <button type="button" data-view="list" aria-pressed="false" aria-label="列表视图" title="列表视图"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
+            </div>
+          </div>
+
+          <div class="grid" id="grid"></div>
+
+          <div class="empty" id="empty" hidden>
+            <div class="empty-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></div>
+            <h3 id="emptyTitle">没有找到匹配的软件</h3>
+            <p id="emptyDesc">换个关键词，或者看看其他分类。</p>
+            <button class="btn" id="emptyReset" type="button">清除筛选</button>
+          </div>
+
+          <noscript>
+            <p class="noscript">本站的软件列表由 JavaScript 渲染，请开启 JavaScript 后刷新页面。</p>
+          </noscript>
         </div>
       </div>
-
-      <div class="grid wrap" id="grid"></div>
-
-      <div class="empty wrap" id="empty" hidden>
-        <div class="empty-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></div>
-        <h3 id="emptyTitle">没有找到匹配的软件</h3>
-        <p id="emptyDesc">换个关键词，或者看看其他分类。</p>
-        <button class="btn" id="emptyReset" type="button">清除筛选</button>
-      </div>
-
-      <noscript>
-        <p class="noscript">本站的软件列表由 JavaScript 渲染，请开启 JavaScript 后刷新页面。</p>
-      </noscript>
     </section>
 
     <section class="about wrap" id="about" aria-labelledby="aboutTitle">
