@@ -93,6 +93,8 @@ const APPS = [
     "desc": "现代 Windows 任务管理器：进程树、GPU / 磁盘 / 网络监控、启动项管理，信息密度高，Rust + GPUI 打造。",
     "category": "system",
     "tags": [
+      "实测",
+      "推荐使用",
       "任务管理器",
       "系统监控",
       "Rust"
@@ -195,6 +197,8 @@ const APPS = [
     "desc": "Rust + GPUI 打造的高性能文件管理器，GPU 渲染、单文件 exe，界面干净，打开大目录也不冻结。",
     "category": "files",
     "tags": [
+      "实测",
+      "推荐使用",
       "文件管理器",
       "GPUI",
       "Rust"
@@ -1173,6 +1177,8 @@ const APPS = [
     "desc": "用 Rust + GPUI 原生重写的 VS Code：界面、快捷键、设置和扩展 API 与上游一致，扩展在 Bun 里原样运行；启动和退出更快，内存约为原来的六分之一。",
     "category": "dev",
     "tags": [
+      "半成品",
+      "BUG较多",
       "代码编辑器",
       "Rust",
       "VS Code"
