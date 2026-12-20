@@ -95,14 +95,14 @@
         <div class="chips wrap" id="chips" role="group" aria-label="按分类筛选"></div>
       </div>
       <div class="library-layout wrap">
-        <aside class="sidebar" aria-label="分类与标签筛选">
-          <div class="sidebar-group">
-            <h3 class="sidebar-title">分类</h3>
-            <div class="filter-list" id="categoryFilters" role="group" aria-label="按分类筛选"></div>
-          </div>
-          <div class="sidebar-group">
-            <h3 class="sidebar-title">标签</h3>
-            <div class="filter-list filter-tags" id="tagFilters" role="group" aria-label="按标签筛选"></div>
+        <aside class="sidebar" aria-label="标签筛选">
+          <button class="tag-toggle" type="button" id="tagToggle" aria-controls="tagGroup" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><span>标签筛选</span>
+            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="sidebar-group" id="tagGroup">
+            <h3 class="sidebar-title">标签筛选</h3>
+            <div class="filter-tags" id="tagFilters" role="group" aria-label="按标签筛选"></div>
             <button class="filter-more" id="tagMore" type="button" aria-expanded="false">显示全部标签</button>
           </div>
         </aside>

@@ -54,7 +54,7 @@
     searchInput: $("#searchInput"),
     searchClear: $("#searchClear"),
     chips: $("#chips"),
-    categoryFilters: $("#categoryFilters"),
+    tagToggle: $("#tagToggle"),
     tagFilters: $("#tagFilters"),
     tagMore: $("#tagMore"),
     favorites: $("#favorites"),
@@ -137,7 +137,6 @@
     "BUG较多": "danger",
   };
   const SPECIAL_TAG_ORDER = ["实测", "推荐使用", "半成品", "BUG较多"];
-  const TAG_PREVIEW_LIMIT = 12;
 
   function tagHTML(tag) {
     const tone = SPECIAL_TAGS[tag];
@@ -287,12 +286,8 @@
     $$(".chip", els.chips).forEach((chip) => {
       chip.setAttribute("aria-pressed", String(chip.dataset.cat === state.category));
     });
-    if (els.categoryFilters) {
-      $$("[data-cat]", els.categoryFilters).forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.dataset.cat === state.category));
-      });
-    }
     if (els.tagFilters) {
+      els.tagToggle.querySelector("span").textContent = state.tag ? `标签：${state.tag}` : "标签筛选";
       $$("[data-tag]", els.tagFilters).forEach((button) => {
         button.setAttribute("aria-pressed", String(button.dataset.tag === state.tag));
       });
@@ -303,60 +298,41 @@
 
   function tagEntries() {
     const counts = new Map();
+    const primaryTags = new Set();
     APPS.forEach((app) => {
-      (app.tags || []).forEach((tag) => {
+      const tags = orderedTags(app);
+      // 卡片上排在首位的普通标签是主标签。
+      if (tags.length && !SPECIAL_TAGS[tags[0]]) primaryTags.add(tags[0]);
+      tags.forEach((tag) => {
         counts.set(tag, (counts.get(tag) || 0) + 1);
       });
     });
-    const rank = (tag) => {
-      const index = SPECIAL_TAG_ORDER.indexOf(tag);
-      return index === -1 ? SPECIAL_TAG_ORDER.length : index;
-    };
+    const rank = (tag) => SPECIAL_TAGS[tag] ? 0 : primaryTags.has(tag) ? 1 : 2;
     return [...counts.entries()].sort((a, b) => {
-      const byRank = rank(a[0]) - rank(b[0]);
-      if (byRank) return byRank;
-      return b[1] - a[1] || a[0].localeCompare(b[0], "zh-CN");
+      return rank(a[0]) - rank(b[0]) || b[1] - a[1]
+        || SPECIAL_TAG_ORDER.indexOf(a[0]) - SPECIAL_TAG_ORDER.indexOf(b[0])
+        || a[0].localeCompare(b[0], "zh-CN");
     });
   }
 
   function renderTagFilters() {
     if (!els.tagFilters) return;
     const entries = tagEntries();
-    let visible = tagsExpanded ? entries : entries.slice(0, TAG_PREVIEW_LIMIT);
-    if (!tagsExpanded && state.tag && !visible.some(([tag]) => tag === state.tag)) {
-      const selected = entries.find(([tag]) => tag === state.tag);
-      if (selected) visible = [...visible, selected];
-    }
+    const frequent = entries.filter(([, count]) => count > 1);
+    const visible = tagsExpanded ? entries : frequent;
 
     els.tagFilters.innerHTML = visible.map(([tag, count]) => {
       const tone = SPECIAL_TAGS[tag];
-      return `<button class="filter-btn filter-tag" type="button" data-tag="${escapeHTML(tag)}"${tone ? ` data-tone="${tone}"` : ""} aria-pressed="false">
+      return `<button class="filter-tag" type="button" data-tag="${escapeHTML(tag)}"${tone ? ` data-tone="${tone}"` : ""} aria-pressed="false">
         <span class="filter-tag-name">${escapeHTML(tag)}</span><span class="filter-count">${count}</span>
       </button>`;
     }).join("");
 
     if (els.tagMore) {
-      els.tagMore.hidden = entries.length <= TAG_PREVIEW_LIMIT;
+      els.tagMore.hidden = entries.length === frequent.length;
       els.tagMore.setAttribute("aria-expanded", String(tagsExpanded));
       els.tagMore.textContent = tagsExpanded ? "收起标签" : `显示全部标签 (${entries.length})`;
     }
-  }
-
-  function buildSidebar() {
-    if (els.categoryFilters) {
-      const counts = new Map();
-      APPS.forEach((app) => {
-        counts.set(app.category, (counts.get(app.category) || 0) + 1);
-      });
-      const categories = [{ id: "all", name: "全部" }, ...CATEGORIES.filter((c) => counts.has(c.id))];
-      els.categoryFilters.innerHTML = categories.map(({ id, name }) => {
-        const count = id === "all" ? APPS.length : counts.get(id);
-        return `<button class="filter-btn" type="button" data-cat="${escapeHTML(id)}" aria-pressed="false">
-          <span>${escapeHTML(name)}</span><span class="filter-count">${count}</span>
-        </button>`;
-      }).join("");
-    }
-    renderTagFilters();
   }
 
   function cardHTML(app) {
@@ -640,6 +616,7 @@
     els.searchWrap.classList.remove("has-value");
     render();
     $(".chip", els.chips).focus();
+    $("#library").scrollIntoView({ block: "start" });
   }
 
   function applyQuery(value, shouldScroll = false) {
@@ -696,11 +673,9 @@
       render();
     });
 
-    els.categoryFilters?.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-cat]");
-      if (!button) return;
-      state.category = button.dataset.cat;
-      render();
+    els.tagToggle.addEventListener("click", (event) => {
+      const toggle = event.currentTarget;
+      toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
     });
 
     els.tagFilters?.addEventListener("click", (event) => {
@@ -708,6 +683,11 @@
       if (!button) return;
       state.tag = state.tag === button.dataset.tag ? "" : button.dataset.tag;
       render();
+      if (els.tagToggle.offsetWidth) {
+        els.tagToggle.setAttribute("aria-expanded", "false");
+        els.tagToggle.focus({ preventScroll: true });
+        $("#library").scrollIntoView({ block: "start" });
+      }
     });
 
     els.tagMore?.addEventListener("click", () => {
@@ -850,7 +830,7 @@
     $("#year").textContent = String(new Date().getFullYear());
 
     buildChips();
-    buildSidebar();
+    renderTagFilters();
     bindEvents();
     render();
     initStats();
