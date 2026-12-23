@@ -24,6 +24,14 @@ const Icons = (() => {
   };
 
   const art = {
+    rscode: `<rect width="48" height="48" rx="12" fill="#182647"/>
+      <path d="M16 17l-8 7 8 7m16-14 8 7-8 7" fill="none" stroke="#87dfff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M27 12l-6 24" stroke="#ff995c" stroke-width="4" stroke-linecap="round"/>`,
+    humanoit: `<rect width="48" height="48" rx="12" fill="#ede9ff"/>
+      <path fill="#a78bfa" d="M24 5 41 15 24 25 7 15Z"/>
+      <path fill="#7650ed" d="M7 15 24 25V44L7 34Z"/>
+      <path fill="#5131b8" d="M41 15 24 25V44L41 34Z"/>
+      <path fill="white" d="M34 6l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>`,
     win11debloat: `<path fill="#138cff" d="M2 7l19-3v18H2zm22-3 21-3v21H24zM2 25h19v18L2 40zm22 0h21v21l-21-3z"/>
       <path d="M42 20v16M34 28h16M31 35v10M26 40h10" stroke="white" stroke-width="3"/>`,
     anki: `<rect x="5" y="3" width="38" height="42" rx="6" fill="#c5dbef"/>

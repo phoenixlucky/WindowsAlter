@@ -1687,6 +1687,8 @@ const APPS = [
     "desc": "Codex 多账号管理与用量工具：桌面 GUI + ctc CLI/TUI，支持账号导入切换、5h / 周额度查看与账号预热，还能把账号池反代成本地 OpenAI 兼容 /v1 接口供其他客户端调用。",
     "category": "dev",
     "tags": [
+      "实测",
+      "推荐使用",
       "Codex",
       "多账号",
       "API 反代"

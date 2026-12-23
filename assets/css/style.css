@@ -231,7 +231,7 @@ h1 span, .hero-desc strong { color:var(--blue) }
   .card:hover .app-name { color:var(--blue) }
 }
 .card-top,.modal-head { display:flex; align-items:center; gap:14px }
-.app-icon { width:48px; height:48px; flex:none; display:grid; place-items:center; font-size:29px; line-height:1; border-radius:14px; background:linear-gradient(145deg,var(--tint),var(--soft)) }
+.app-icon { width:48px; height:48px; flex:none; display:grid; place-items:center; overflow:hidden; white-space:nowrap; font-size:29px; line-height:1; border-radius:14px; background:linear-gradient(145deg,var(--tint),var(--soft)) }
 .app-icon:has(svg,img) { background:none }
 .app-icon img { border-radius:10px }
 .app-icon :is(svg,img) { width:100%; height:100%; object-fit:contain }
