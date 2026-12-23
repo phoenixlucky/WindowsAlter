@@ -133,6 +133,7 @@
   const SPECIAL_TAGS = {
     "实测": "verified",
     "推荐使用": "recommend",
+    "一般": "average",
     "半成品": "warning",
     "BUG较多": "danger",
   };

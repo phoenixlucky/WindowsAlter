@@ -247,6 +247,8 @@ const APPS = [
     "desc": "在 Android 上原生运行未修改的 iOS 系统与 App：不用 Root、不刷机、无 CPU 模拟，项目仍在早期。",
     "category": "mobile",
     "tags": [
+      "实测",
+      "一般",
       "iOS",
       "Android",
       "虚拟机"
@@ -1337,6 +1339,8 @@ const APPS = [
     "desc": "基于 Firefox 的开源浏览器：主打专注与效率，原生垂直标签页、分屏视图、工作区、紧凑模式与 Zen Mods 主题，让日常上网更清爽。",
     "category": "net",
     "tags": [
+      "实测",
+      "一般",
       "浏览器",
       "Firefox",
       "专注"
@@ -1794,6 +1798,8 @@ const APPS = [
     "desc": "AI 编程 Agent 的统一管理应用：支持「万物皆拓展」的界面 / 钩子 / 工具扩展，内置本地网关让 50+ Agent 共用供应商列表并自动切换上游，还提供会话管理、用量统计与界面增强。",
     "category": "dev",
     "tags": [
+      "实测",
+      "推荐使用",
       "Codex",
       "AI 编程",
       "Tauri",
