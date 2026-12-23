@@ -132,16 +132,22 @@
 
   const SPECIAL_TAGS = {
     "实测": "verified",
-    "推荐使用": "recommend",
+    "推荐": "recommend",
     "一般": "average",
-    "半成品": "warning",
-    "BUG较多": "danger",
+    "不推荐": "danger",
   };
-  const SPECIAL_TAG_ORDER = ["实测", "推荐使用", "半成品", "BUG较多"];
+  const SPECIAL_TAG_ORDER = Object.keys(SPECIAL_TAGS);
+  const BADGE_PATHS = {
+    verified: "M2 6l3 3 5-6",
+    recommend: "M6 1l1.5 3.3L11 5 8.4 7.4 9 11 6 9.2 3 11l.6-3.6L1 5l3.5-.7Z",
+    average: "M2 6h8",
+    danger: "M3 3l6 6m0-6-6 6",
+  };
 
   function tagHTML(tag) {
     const tone = SPECIAL_TAGS[tag];
-    return `<span class="tag${tone ? ` tag-${tone}` : " tag-normal"}">${escapeHTML(tag)}</span>`;
+    if (!tone) return `<span class="tag tag-normal">${escapeHTML(tag)}</span>`;
+    return `<span class="badge" data-tone="${tone}"><svg class="icon" viewBox="0 0 12 12" aria-hidden="true"><path d="${BADGE_PATHS[tone]}"/></svg>${escapeHTML(tag)}</span>`;
   }
 
   function orderedTags(app, normalLimit = Infinity) {
@@ -310,8 +316,8 @@
     });
     const rank = (tag) => SPECIAL_TAGS[tag] ? 0 : primaryTags.has(tag) ? 1 : 2;
     return [...counts.entries()].sort((a, b) => {
-      return rank(a[0]) - rank(b[0]) || b[1] - a[1]
-        || SPECIAL_TAG_ORDER.indexOf(a[0]) - SPECIAL_TAG_ORDER.indexOf(b[0])
+      return rank(a[0]) - rank(b[0])
+        || SPECIAL_TAG_ORDER.indexOf(a[0]) - SPECIAL_TAG_ORDER.indexOf(b[0]) || b[1] - a[1]
         || a[0].localeCompare(b[0], "zh-CN");
     });
   }
@@ -319,7 +325,7 @@
   function renderTagFilters() {
     if (!els.tagFilters) return;
     const entries = tagEntries();
-    const frequent = entries.filter(([, count]) => count > 1);
+    const frequent = entries.filter(([tag, count]) => SPECIAL_TAGS[tag] || count > 1);
     const visible = tagsExpanded ? entries : frequent;
 
     els.tagFilters.innerHTML = visible.map(([tag, count]) => {
@@ -341,13 +347,14 @@
     const age = Date.now() - Date.parse(app.updatedAt);
     const isRecent = age >= 0 && age < 3 * 24 * 60 * 60 * 1000;
     const isFav = favorites.has(app.id);
-    const tags = cardTags(app)
-      .map((tag) => tagHTML(tag))
-      .join("");
+    const labels = cardTags(app);
+    const tags = labels.filter((tag) => !SPECIAL_TAGS[tag]).map(tagHTML).join("");
+    const badges = labels.filter((tag) => SPECIAL_TAGS[tag]).map(tagHTML);
+    if (isRecent) badges.push('<span class="badge new-badge" title="仓库最近 3 天内有更新">NEW</span>');
 
     return `
       <article class="card" data-id="${escapeHTML(app.id)}">
-        ${isRecent ? '<span class="new-badge" title="仓库最近 3 天内有更新">NEW</span>' : ""}
+        ${badges.length ? `<div class="card-badges">${badges.join("")}</div>` : ""}
         <div class="card-top">
           <div class="app-icon" aria-hidden="true">${appIcon(app)}</div>
           <div class="app-titles">

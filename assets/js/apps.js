@@ -94,7 +94,7 @@ const APPS = [
     "category": "system",
     "tags": [
       "实测",
-      "推荐使用",
+      "推荐",
       "任务管理器",
       "系统监控",
       "Rust"
@@ -198,7 +198,7 @@ const APPS = [
     "category": "files",
     "tags": [
       "实测",
-      "推荐使用",
+      "推荐",
       "文件管理器",
       "GPUI",
       "Rust"
@@ -1179,8 +1179,7 @@ const APPS = [
     "desc": "用 Rust + GPUI 原生重写的 VS Code：界面、快捷键、设置和扩展 API 与上游一致，扩展在 Bun 里原样运行；启动和退出更快，内存约为原来的六分之一。",
     "category": "dev",
     "tags": [
-      "半成品",
-      "BUG较多",
+      "不推荐",
       "代码编辑器",
       "Rust",
       "VS Code"
@@ -1692,7 +1691,7 @@ const APPS = [
     "category": "dev",
     "tags": [
       "实测",
-      "推荐使用",
+      "推荐",
       "Codex",
       "多账号",
       "API 反代"
@@ -1799,7 +1798,7 @@ const APPS = [
     "category": "dev",
     "tags": [
       "实测",
-      "推荐使用",
+      "推荐",
       "Codex",
       "AI 编程",
       "Tauri",

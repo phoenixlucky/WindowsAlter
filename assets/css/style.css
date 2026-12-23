@@ -11,21 +11,6 @@
   --blue: #225ef5;
   --tint: #eaf2ff;
   --shadow: 0 2px 4px #142c5504, 0 8px 24px -10px #142c5515;
-  --tag-verified: #0e7490;
-  --tag-verified-bg: #e0f5f9;
-  --tag-verified-line: #a5dce7;
-  --tag-recommend: #15803d;
-  --tag-recommend-bg: #e7f7ee;
-  --tag-recommend-line: #b3e3c4;
-  --tag-average: #5b6472;
-  --tag-average-bg: #eef1f5;
-  --tag-average-line: #cbd2dc;
-  --tag-warning: #b45309;
-  --tag-warning-bg: #fff4e0;
-  --tag-warning-line: #f0cf94;
-  --tag-danger: #c62828;
-  --tag-danger-bg: #fdecec;
-  --tag-danger-line: #f0b6b6;
   --bar: 68px;
   --gutter: clamp(20px, 5vw, 80px);
 }
@@ -41,21 +26,6 @@
   --blue: #82b6ff;
   --tint: #20385d;
   --shadow: 0 2px 5px #0001;
-  --tag-verified: #67e8f9;
-  --tag-verified-bg: #123c47;
-  --tag-verified-line: #1f5b6b;
-  --tag-recommend: #6ee7a8;
-  --tag-recommend-bg: #123c2a;
-  --tag-recommend-line: #1f5b40;
-  --tag-average: #cbd5e1;
-  --tag-average-bg: #2a3444;
-  --tag-average-line: #475569;
-  --tag-warning: #fbbf24;
-  --tag-warning-bg: #45310c;
-  --tag-warning-line: #6b4a12;
-  --tag-danger: #fca5a5;
-  --tag-danger-bg: #4a1b1b;
-  --tag-danger-line: #6e2929;
 }
 * { box-sizing: border-box }
 html { scroll-padding-top: calc(var(--bar) + 8px); scroll-behavior: smooth }
@@ -213,12 +183,12 @@ h1 span, .hero-desc strong { color:var(--blue) }
 .filter-tag:hover,.filter-tag[aria-pressed="true"] { border-color:var(--blue); background:var(--tint); color:var(--blue) }
 .filter-tag[aria-pressed="true"] .filter-count { color:var(--blue) }
 .filter-tag-name { display:inline-flex; align-items:center; gap:4px; min-width:0; overflow-wrap:anywhere }
+[data-tone="verified"] { --from:#008aa7; --to:#066ac2 }
+[data-tone="recommend"] { --from:#079967; --to:#00775c }
+[data-tone="average"] { --from:#79869c; --to:#515e75 }
+[data-tone="danger"] { --from:#eb5142; --to:#ce2352 }
 .filter-tag[data-tone] .filter-tag-name { font-weight:600 }
-.filter-tag[data-tone] .filter-tag-name::before { content:""; flex:none; width:6px; height:6px; border-radius:50%; background:currentColor }
-.filter-tag[data-tone="verified"] .filter-tag-name { color:var(--tag-verified) }
-.filter-tag[data-tone="recommend"] .filter-tag-name { color:var(--tag-recommend) }
-.filter-tag[data-tone="warning"] .filter-tag-name { color:var(--tag-warning) }
-.filter-tag[data-tone="danger"] .filter-tag-name { color:var(--tag-danger) }
+.filter-tag[data-tone] .filter-tag-name::before { content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--from) }
 .filter-more { margin-top:12px; width:100%; background:var(--tint); border-radius:8px; padding:7px 8px; min-height:28px; font-size:12px; font-weight:600; color:var(--blue) }
 .filter-more:hover { text-decoration:underline; text-underline-offset:3px }
 
@@ -243,13 +213,16 @@ h1 span, .hero-desc strong { color:var(--blue) }
 .app-icon :is(svg,img) { width:100%; height:100%; object-fit:contain }
 .app-titles,.modal-titles { min-width:0; flex:1 }
 .app-name { font-size:19px; letter-spacing:-.35px; line-height:1.3 }
-.new-badge {
-  position:absolute; top:-9px; right:17px; display:flex; align-items:center; gap:4px;
-  padding:0 8px; border-radius:6px; transform:skewX(-10deg);
-  font:800 11px/19px "Segoe UI",sans-serif; letter-spacing:.6px;
-  color:white; background:linear-gradient(110deg,#396df6,#7845e9);
-  box-shadow:inset 0 1px 0 #ffffff42,0 3px 7px #543ce62e;
+.card-badges { position:absolute; top:-10px; right:17px; display:flex; gap:5px }
+.badge {
+  display:inline-flex; align-items:center; gap:4px; padding:0 8px; border-radius:6px;
+  transform:skewX(-10deg); font-size:11px; font-weight:700; line-height:20px; white-space:nowrap;
+  color:white; background:linear-gradient(110deg,var(--from),var(--to));
+  box-shadow:inset 0 1px 0 #ffffff42,0 3px 7px color-mix(in srgb,var(--to) 20%,transparent);
 }
+.badge svg { width:11px; height:11px; stroke-width:2.2 }
+.badge[data-tone="recommend"] svg { fill:currentColor; stroke-width:1 }
+.new-badge { --from:#396df6; --to:#7845e9; font-weight:800; letter-spacing:.6px }
 .new-badge::before {
   content:""; width:11px; height:12px; background:currentColor;
   clip-path:polygon(50% 0,63% 34%,100% 50%,63% 64%,50% 100%,36% 64%,0 50%,36% 34%);
@@ -266,12 +239,6 @@ h1 span, .hero-desc strong { color:var(--blue) }
 .tags { display:flex; align-items:center; gap:7px; flex-wrap:wrap; font-size:12px }
 .tag,.license { padding:3px 8px; line-height:1.5; border-radius:6px; background:var(--soft); color:var(--text); overflow-wrap:anywhere }
 .tag.tag-normal:first-child { color:var(--blue); background:var(--tint) }
-.tag-verified,.tag-recommend,.tag-average,.tag-warning,.tag-danger { font-weight:600; box-shadow:inset 0 0 0 1px var(--tag-line) }
-.tag-verified { --tag-line:var(--tag-verified-line); color:var(--tag-verified); background:var(--tag-verified-bg) }
-.tag-recommend { --tag-line:var(--tag-recommend-line); color:var(--tag-recommend); background:var(--tag-recommend-bg) }
-.tag-average { --tag-line:var(--tag-average-line); color:var(--tag-average); background:var(--tag-average-bg) }
-.tag-warning { --tag-line:var(--tag-warning-line); color:var(--tag-warning); background:var(--tag-warning-bg) }
-.tag-danger { --tag-line:var(--tag-danger-line); color:var(--tag-danger); background:var(--tag-danger-bg) }
 .card .tags { margin-bottom:18px }
 .card .license { margin-left:auto; color:var(--muted); background:none; padding-inline:0 }
 .card-foot {
