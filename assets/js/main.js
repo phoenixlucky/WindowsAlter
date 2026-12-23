@@ -337,6 +337,8 @@
 
   function cardHTML(app) {
     const version = versionMeta(app);
+    const age = Date.now() - Date.parse(app.updatedAt);
+    const isRecent = age >= 0 && age < 3 * 24 * 60 * 60 * 1000;
     const isFav = favorites.has(app.id);
     const tags = cardTags(app)
       .map((tag) => tagHTML(tag))
@@ -344,6 +346,7 @@
 
     return `
       <article class="card" data-id="${escapeHTML(app.id)}">
+        ${isRecent ? '<span class="new-badge" title="仓库最近 3 天内有更新">NEW</span>' : ""}
         <div class="card-top">
           <div class="app-icon" aria-hidden="true">${appIcon(app)}</div>
           <div class="app-titles">

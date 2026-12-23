@@ -66,10 +66,10 @@
   </header>
 
   <main>
-    <section class="hero">
-      <div class="wrap">
-        <h1>发现好用的<span>开源软件</span></h1>
-        <p class="hero-desc">为 Windows 精选 <strong id="statApps">—</strong> 款软件，覆盖 <strong id="statCats">—</strong> 个分类，每周更新。</p>
+    <section class="hero wrap">
+      <div class="hero-content">
+        <h1>发现好用的<span>开源软件</span><svg class="glint" viewBox="0 0 36 36" aria-hidden="true"><path fill="#ffb31b" stroke="#fff8dd" stroke-width="1.5" d="M12 9h4v7h4v4h7v4h-7v4h-4v7h-4v-7H8v-4H1v-4h7v-4h4z"/><path fill="#fff" d="M27 0h3v5h5v3h-5v5h-3V8h-5V5h5z"/></svg></h1>
+        <p class="hero-desc">精选 <strong id="statApps">—</strong> 款 Windows 软件 · <strong id="statCats">—</strong> 个分类 · 每周更新</p>
         <div class="search" id="searchWrap">
           <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
           <label class="sr-only" for="searchInput">搜索软件</label>
@@ -95,23 +95,16 @@
         <div class="chips wrap" id="chips" role="group" aria-label="按分类筛选"></div>
       </div>
       <div class="library-layout wrap">
-        <aside class="sidebar" aria-label="标签筛选">
-          <button class="tag-toggle" type="button" id="tagToggle" aria-controls="tagGroup" aria-expanded="false">
-            <svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><span>标签筛选</span>
-            <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-          </button>
-          <div class="sidebar-group" id="tagGroup">
-            <h3 class="sidebar-title">标签筛选</h3>
-            <div class="filter-tags" id="tagFilters" role="group" aria-label="按标签筛选"></div>
-            <button class="filter-more" id="tagMore" type="button" aria-expanded="false">显示全部标签</button>
-          </div>
-        </aside>
         <div class="library-main">
           <div class="toolbar">
             <h2 id="libraryTitle">全部软件</h2>
             <span class="library-count" id="resultCount" aria-live="polite" aria-atomic="true"></span>
             <button class="random-btn" id="randomBtn" type="button" title="随机打开一款软件" aria-label="随机推荐">
               <svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span>随机推荐</span>
+            </button>
+            <button class="tag-toggle" type="button" id="tagToggle" aria-controls="tagGroup" aria-expanded="false">
+              <svg class="icon" aria-hidden="true"><use href="#i-tag"/></svg><span>标签筛选</span>
+              <svg class="icon chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="sort">
               <label class="sr-only" for="sortSelect">排序</label>
@@ -122,6 +115,7 @@
                 <option value="name">名称 A-Z</option>
               </select>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6.5 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg class="icon sort-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></svg>
             </div>
             <div class="views" role="group" aria-label="显示方式">
               <button type="button" data-view="grid" aria-pressed="true" aria-label="网格视图" title="网格视图"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
@@ -129,6 +123,11 @@
             </div>
           </div>
 
+          <div class="filter-panel" id="tagGroup">
+            <h3 class="sr-only">标签筛选</h3>
+            <div class="filter-tags" id="tagFilters" role="group" aria-label="按标签筛选"></div>
+            <button class="filter-more" id="tagMore" type="button" aria-expanded="false">显示全部标签</button>
+          </div>
           <div class="grid" id="grid"></div>
 
           <div class="empty" id="empty" hidden>
