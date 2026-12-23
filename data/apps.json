@@ -1707,6 +1707,8 @@
       "desc": "DeepSeek 开源的 Agent Harness（dsh）：采用「一切皆插件」架构，基于 Cordis 构建，自带 Web UI 与桌面端，npx 一行即可启动本地 Agent 工作台。",
       "category": "ai",
       "tags": [
+        "实测",
+        "推荐使用",
         "Agent Harness",
         "Cordis",
         "插件化"
@@ -1842,6 +1844,8 @@
       "desc": "开源 AI 编程 Agent：以终端 TUI 为核心，同时提供桌面客户端（Beta）与 IDE 扩展，支持多模型接入，可通过 npm / brew / pacman / Nix 等方式安装。",
       "category": "dev",
       "tags": [
+        "实测",
+        "推荐使用",
         "AI 编程",
         "Coding Agent",
         "TUI",
