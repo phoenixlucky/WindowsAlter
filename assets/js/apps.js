@@ -1718,7 +1718,7 @@ const APPS = [
     "category": "ai",
     "tags": [
       "实测",
-      "推荐使用",
+      "推荐",
       "Agent Harness",
       "Cordis",
       "插件化"
@@ -1855,7 +1855,7 @@ const APPS = [
     "category": "dev",
     "tags": [
       "实测",
-      "推荐使用",
+      "推荐",
       "AI 编程",
       "Coding Agent",
       "TUI",
