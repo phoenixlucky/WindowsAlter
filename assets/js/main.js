@@ -676,6 +676,11 @@
     });
     observer.observe(about);
 
+    const siteLinks = $("#siteLinks");
+    siteLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) siteLinks.hidePopover();
+    });
+
     els.chips.addEventListener("click", (event) => {
       const chip = event.target.closest(".chip");
       if (!chip) return;

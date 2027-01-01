@@ -65,7 +65,35 @@ svg { display: block; width: 20px; height: 20px; flex: none }
 .nav [aria-current] { color:var(--blue) }
 .nav [aria-current]::after { content:""; position:absolute; inset:auto 15% 0; height:3px; border-radius:3px; background:currentColor }
 .favorites, .nav-github { gap:8px; min-height:44px; font-size:14px }
-.favorites { margin-left:auto }
+.site-switch { display:flex; align-items:center; gap:7px; min-height:44px; margin-left:auto; font-size:14px }
+.favorites { margin-left:24px }
+#siteLinks {
+  inset:calc(var(--bar) - 4px) max(var(--gutter), 50% - 600px) auto auto;
+  margin:0; width:min(320px, 100% - 2 * var(--gutter)); max-height:calc(100dvh - var(--bar) - 12px);
+  padding:8px; background:var(--panel); color:var(--ink); font-size:14px;
+  border:1px solid var(--line); border-radius:16px; box-shadow:0 12px 36px #10234726;
+}
+#siteLinks a { display:flex; align-items:center; justify-content:space-between; padding:10px 12px; min-height:44px; border-radius:9px }
+#siteLinks a:hover, #siteLinks a:focus-visible { background:var(--tint); color:var(--blue) }
+.other-sites { border-block:1px solid var(--line); margin-block:4px; padding-block:4px }
+.other-sites a::after { content:"↗"; color:var(--muted) }
+.home-link, .site-switch:has(+ :popover-open) { color:var(--blue) }
+.local-links { display:none }
+@media (max-width:960px) {
+  .site-switch span { display:none }
+  .site-switch { width:40px; justify-content:center }
+  .favorites { margin-left:6px }
+}
+@media (max-width:700px) {
+  .local-links { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid var(--line) }
+}
+@media (min-width:701px) {
+  .site-switch { anchor-name:--site-switch }
+  #siteLinks { right:calc(anchor(--site-switch center) - 160px) }
+}
+@media (max-width:355px) {
+  .header-inner .nav-github { display:none }
+}
 .favorites[aria-pressed="true"], .fav[aria-pressed="true"], .fav-btn[aria-pressed="true"] { color:var(--blue) }
 :is(.favorites,.fav,.fav-btn)[aria-pressed="true"] svg { fill:currentColor }
 #favCount, .library-count { padding:0 7px; font-size:13px; line-height:22px; border-radius:7px; background:var(--soft); color:var(--text); font-weight:600 }
@@ -290,7 +318,7 @@ h1 span, .hero-desc strong { color:var(--blue) }
 .footer-inner,.footer-bottom { padding-block:30px; gap:22px; flex-wrap:wrap; justify-content:space-between }
 .footer-brand { gap:12px }
 .footer-name { color:var(--ink); font-size:18px; font-weight:700 }
-.footer-links { gap:20px; color:var(--text) }
+.footer-links { gap:12px 20px; flex-wrap:wrap; color:var(--text) }
 .footer-bottom { border-top:1px solid var(--line); padding-block:18px; justify-content:center; gap:12px; font-size:12px }
 .footer-dot { width:3px; height:3px; border-radius:50%; background:currentColor }
 .to-top {
